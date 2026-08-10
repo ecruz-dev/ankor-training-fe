@@ -1,7 +1,7 @@
 import { Box, Stack, Paper, Typography, Pagination } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../app/providers/AuthProvider';
-import { isAdminRole } from '../../../shared/auth/roles';
+import { isAnyAdmin } from '../../../shared/auth/roles';
 import DrillsCardGrid from '../components/list/DrillsCardGrid';
 import DrillsFiltersPanel from '../components/list/DrillsFiltersPanel';
 import DrillsListHeader from '../components/list/DrillsListHeader';
@@ -36,7 +36,7 @@ export default function DrillsPage() {
     openPlay,
     closePlay,
   } = useDrillsList();
-  const canEdit = !authLoading && isAdminRole(profile?.role);
+  const canEdit = !authLoading && isAnyAdmin(profile);
 
   return (
     <Box sx={{ px: { xs: 2, md: 3 }, py: { xs: 2, md: 3 } }}>

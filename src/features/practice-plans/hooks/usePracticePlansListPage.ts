@@ -28,16 +28,13 @@ export default function usePracticePlansListPage() {
   const { user, orgId: authOrgId, profile, loading: authLoading } = useAuth();
   const userId = user?.id ?? '';
   const orgId = authOrgId?.trim() || null;
-  const { isCoach } = useRole(profile?.role);
+  const { isCoach } = useRole(profile);
 
   const [tab, setTab] = React.useState<PracticePlanListTabKey>('my');
   const [search, setSearch] = React.useState('');
   const [tabsState, setTabsState] = React.useState<PracticePlanTabsState>(INITIAL_TABS_STATE);
 
-  const visibleTabKeys = React.useMemo(
-    () => getVisiblePracticePlanTabKeys(profile?.role),
-    [profile?.role],
-  );
+  const visibleTabKeys = React.useMemo(() => getVisiblePracticePlanTabKeys(profile), [profile]);
 
   React.useEffect(() => {
     if (!visibleTabKeys.includes(tab)) {

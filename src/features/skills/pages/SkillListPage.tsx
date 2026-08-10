@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom';
 import SkillsPlayDialog from '../components/list/SkillsPlayDialog';
 import useSkillsListPage from '../hooks/useSkillsListPage';
 import { useAuth } from '../../../app/providers/AuthProvider';
-import { isAdminRole } from '../../../shared/auth/roles';
+import { isAnyAdmin } from '../../../shared/auth/roles';
 
 export default function SkillListPage() {
   const navigate = useNavigate();
@@ -29,7 +29,7 @@ export default function SkillListPage() {
     openPlay,
     closePlay,
   } = useSkillsListPage();
-  const canEdit = !authLoading && isAdminRole(profile?.role);
+  const canEdit = !authLoading && isAnyAdmin(profile);
 
   return (
     <Box sx={{ px: { xs: 2, md: 3 }, py: { xs: 2, md: 3 } }}>

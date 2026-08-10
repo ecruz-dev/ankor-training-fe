@@ -3,9 +3,12 @@
 
 import { apiUrl, DEFAULT_BACKEND_URL } from '../../../shared/api/apiUrl';
 import { apiFetch } from '../../../shared/api/apiClient';
+import { parseOrgRole, type OrgRole } from '../../../shared/auth/roles';
+
 export type UserRole = 'coach' | 'athlete' | string;
-export type ManagedOrgRole =
-  'owner' | 'admin' | 'coach' | 'athlete' | 'parent' | 'staff' | 'viewer';
+export type { OrgRole };
+/** @deprecated Prefer `OrgRole`. */
+export type ManagedOrgRole = OrgRole;
 
 export type UserListItem = {
   user_id: string;
@@ -24,7 +27,7 @@ export type ManagedUser = {
   phone: string | null;
   profile_role: string | null;
   org_id: string | null;
-  org_role: ManagedOrgRole | null;
+  org_role: OrgRole | null;
   is_active: boolean | null;
   created_at: string | null;
   updated_at: string | null;
@@ -34,7 +37,7 @@ export type UpdateManagedUserInput = {
   org_id?: string | null;
   email?: string | null;
   password?: string | null;
-  role?: ManagedOrgRole | null;
+  role?: OrgRole | null;
   first_name?: string | null;
   last_name?: string | null;
   full_name?: string | null;
@@ -55,6 +58,7 @@ export type AuthLoginUser = {
   email: string;
   full_name: string | null;
   role: UserRole;
+  org_role: OrgRole | null;
   default_org_id: string | null;
   coach_id: string | null;
   athlete_id: string | null;
@@ -125,6 +129,7 @@ function normalizeAuthLoginUser(raw: any): AuthLoginUser {
     email: typeof raw?.email === 'string' ? raw.email : '',
     full_name: normalizeFullName(raw),
     role: typeof raw?.role === 'string' ? raw.role : '',
+    org_role: parseOrgRole(typeof raw?.org_role === 'string' ? raw.org_role : null),
     default_org_id:
       typeof raw?.default_org_id === 'string' && raw.default_org_id.trim()
         ? raw.default_org_id.trim()
@@ -145,7 +150,7 @@ function normalizeManagedUser(raw: any): ManagedUser {
     phone: typeof raw?.phone === 'string' ? raw.phone : null,
     profile_role: typeof raw?.profile_role === 'string' ? raw.profile_role : null,
     org_id: typeof raw?.org_id === 'string' ? raw.org_id : null,
-    org_role: typeof raw?.org_role === 'string' ? (raw.org_role as ManagedOrgRole) : null,
+    org_role: parseOrgRole(typeof raw?.org_role === 'string' ? raw.org_role : null),
     is_active: typeof raw?.is_active === 'boolean' ? raw.is_active : null,
     created_at: typeof raw?.created_at === 'string' ? raw.created_at : null,
     updated_at: typeof raw?.updated_at === 'string' ? raw.updated_at : null,

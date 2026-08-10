@@ -25,7 +25,7 @@ export default function EvaluationReportListPage() {
   const [rows, setRows] = React.useState<LatestEvaluationRow[]>([]);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
-  const { isParent, isAdmin } = useRole(profile?.role);
+  const { isParent, isAnyAdmin } = useRole(profile);
   const userId = profile?.id ?? user?.id ?? null;
 
   const loadReports = React.useCallback(async () => {
@@ -37,7 +37,7 @@ export default function EvaluationReportListPage() {
     }
 
     const requiredId = isParent ? userId : athleteId;
-    if (!requiredId && !isAdmin) {
+    if (!requiredId && !isAnyAdmin) {
       setRows([]);
       setError(`Missing ${isParent ? 'user' : 'athlete'} id for this account.`);
       setLoading(false);
@@ -47,7 +47,7 @@ export default function EvaluationReportListPage() {
     try {
       setLoading(true);
       setError(null);
-      const { rows: data } = isAdmin
+      const { rows: data } = isAnyAdmin
         ? await listLatestEvaluations({ orgId })
         : await listLatestEvaluations(
             isParent

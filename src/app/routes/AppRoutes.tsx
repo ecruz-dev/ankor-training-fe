@@ -2,7 +2,7 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from '../providers/AuthProvider';
-import { isAdminRole, useRole } from '../../shared/auth/roles';
+import { isAnyAdmin, useRole } from '../../shared/auth/roles';
 
 // Centralize paths here (kept local to this file)
 export const PATHS = {
@@ -27,7 +27,7 @@ function RequireAdmin({
 }) {
   const { loading, profile } = useAuth();
   if (loading) return null;
-  return isAdminRole(profile?.role) ? children : <Navigate to={fallbackPath} replace />;
+  return isAnyAdmin(profile) ? children : <Navigate to={fallbackPath} replace />;
 }
 
 // Lazy-loaded pages
@@ -116,7 +116,7 @@ export default function AppRoutes() {
   function HomeIndexRoute() {
     const { loading, profile } = useAuth();
     if (loading) return null;
-    const { role, isAthlete, isCoach } = useRole(profile?.role);
+    const { role, isAthlete, isCoach } = useRole(profile);
     if (isAthlete || !role) {
       return <HomeDashboardPage />;
     }
