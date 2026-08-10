@@ -39,9 +39,6 @@ import GroupIcon from '@mui/icons-material/Group';
 import BuildIcon from '@mui/icons-material/Build';
 import EventNoteIcon from '@mui/icons-material/EventNote';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
-
-// 🔴 REMOVED: Lacrosse icon
-// import SportsIcon from '@mui/icons-material/Sports'
 import EmojiPeopleIcon from '@mui/icons-material/EmojiPeople';
 import GroupsIcon from '@mui/icons-material/Groups';
 import FamilyRestroomIcon from '@mui/icons-material/FamilyRestroom';
@@ -59,7 +56,7 @@ import HomeIcon from '@mui/icons-material/Home';
 import { Link as RouterLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../../../app/providers/AuthProvider';
 import { supabase } from '../../../lib/supabaseClient';
-import { parseRole, Role } from '../../../shared/auth/roles';
+import { useRoleBucket } from '../utils/useRoleBucket';
 
 const DRAWER_WIDTH = 280;
 const LOGO_SRC = '/logo-ankor.png'; // put your logo file under /public as logo-ankor.png
@@ -102,25 +99,6 @@ const ATHLETE_MENU_KEYS = new Set<MenuKey>([
   'reports.evaluation',
   'practice-plans',
 ]);
-
-type RoleBucket = 'admin' | 'coach' | 'athlete' | 'unknown';
-
-function getRoleBucket(role?: Role | null): RoleBucket {
-  switch (role) {
-    case undefined:
-    case null:
-      return 'unknown';
-    case 'admin':
-      return 'admin';
-    case 'coach':
-      return 'coach';
-    case 'athlete':
-    case 'parent':
-      return 'athlete';
-    default:
-      return 'unknown';
-  }
-}
 
 function formatRoleLabel(role?: string | null) {
   const trimmed = (role ?? '').trim();
@@ -572,7 +550,7 @@ export default function HomeLayout() {
   const location = useLocation();
   const { profile, user, signOut } = useAuth();
 
-  const roleBucket = React.useMemo(() => getRoleBucket(parseRole(profile?.role)), [profile?.role]);
+  const roleBucket = useRoleBucket(profile);
 
   const canAccess = React.useCallback(
     (key: MenuKey) => {
