@@ -23,6 +23,21 @@ import {
   NotificationItem,
 } from '../services/notificationService';
 
+const dateFormatter = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  year: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true,
+});
+
+function formatNotificationDate(value: string): string {
+  const d = new Date(value);
+  if (isNaN(d.getTime())) return '';
+  return dateFormatter.format(d);
+}
+
 export default function NotificationBell() {
   const { user } = useAuth();
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
@@ -163,18 +178,25 @@ export default function NotificationBell() {
                 </Box>
               }
               secondary={
-                <Typography
-                  variant="caption"
-                  color="text.secondary"
-                  sx={{
-                    mt: 0.25,
-                    whiteSpace: 'normal',
-                    wordBreak: 'break-word',
-                    overflowWrap: 'break-word',
-                  }}
-                >
-                  {n.description}
-                </Typography>
+                <>
+                  {n.description && (
+                    <Typography
+                      variant="caption"
+                      color="text.secondary"
+                      sx={{
+                        mt: 0.25,
+                        whiteSpace: 'normal',
+                        wordBreak: 'break-word',
+                        overflowWrap: 'break-word',
+                      }}
+                    >
+                      {n.description}
+                    </Typography>
+                  )}
+                  <Typography variant="caption" color="text.disabled" sx={{ mt: 0.25, display: 'block' }}>
+                    {formatNotificationDate(n.createdAt)}
+                  </Typography>
+                </>
               }
             />
           </MenuItem>
