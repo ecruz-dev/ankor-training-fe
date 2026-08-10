@@ -161,7 +161,14 @@ export default function AppRoutes() {
 
           {/* Skills */}
           <Route path="skills" element={<SkillListPage />} />
-          <Route path="skills/new" element={<NewSkillPage />} />
+          <Route
+            path="skills/new"
+            element={
+              <RequireAdmin fallbackPath="/skills">
+                <NewSkillPage />
+              </RequireAdmin>
+            }
+          />
           <Route path="skills/:id" element={<SkillDetailViewPage />} />
           <Route
             path="skills/:id/edit"

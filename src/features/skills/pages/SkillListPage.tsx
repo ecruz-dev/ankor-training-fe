@@ -29,14 +29,14 @@ export default function SkillListPage() {
     openPlay,
     closePlay,
   } = useSkillsListPage();
-  const canEdit = !authLoading && isAnyAdmin(profile);
+  const canModify = !authLoading && isAnyAdmin(profile);
 
   return (
     <Box sx={{ px: { xs: 2, md: 3 }, py: { xs: 2, md: 3 } }}>
       <Stack spacing={2.5} sx={{ maxWidth: 1200, mx: 'auto' }}>
         <SkillsListHeader
           totalCount={totalCount}
-          onCreate={() => navigate('/skills/new')}
+          onCreate={canModify ? () => navigate('/skills/new') : undefined}
           onClear={clearAll}
         />
 
@@ -77,7 +77,7 @@ export default function SkillListPage() {
             onOpenPlay={openPlay}
             onView={(skillId) => navigate(`/skills/${skillId}`)}
             onEdit={(skillId) => navigate(`/skills/${skillId}/edit`)}
-            canEdit={canEdit}
+            canEdit={canModify}
           />
         )}
 

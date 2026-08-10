@@ -19,6 +19,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import SearchIcon from '@mui/icons-material/Search';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../app/providers/AuthProvider';
+import { isAnyAdmin } from '../../../shared/auth/roles';
 import {
   deleteScorecardTemplate,
   listScorecardTemplatesPage,
@@ -46,7 +47,8 @@ const statusChip = (isActive: boolean) => (
 
 export default function ScorecardListPage() {
   const navigate = useNavigate();
-  const { orgId, loading: authLoading } = useAuth();
+  const { orgId, profile, loading: authLoading } = useAuth();
+  const canModify = !authLoading && isAnyAdmin(profile);
   const [searchText, setSearchText] = React.useState('');
   const [searchQuery, setSearchQuery] = React.useState('');
   const [page, setPage] = React.useState(1);
@@ -177,13 +179,15 @@ export default function ScorecardListPage() {
               {headerLabel}
             </Typography>
           </Box>
-          <Button
-            variant="contained"
-            startIcon={<AddIcon />}
-            onClick={() => navigate('/scorecards/new')}
-          >
-            New template
-          </Button>
+          {canModify && (
+            <Button
+              variant="contained"
+              startIcon={<AddIcon />}
+              onClick={() => navigate('/scorecards/new')}
+            >
+              New template
+            </Button>
+          )}
         </Stack>
 
         <TextField
@@ -241,8 +245,18 @@ export default function ScorecardListPage() {
                     <ListItem disablePadding>
                       <ListItemButton
                         alignItems="flex-start"
-                        sx={{ py: 1.5 }}
-                        onClick={() => navigate(`/scorecards/${row.id}/edit`)}
+                        sx={{
+                          py: 1.5,
+                          cursor: canModify ? undefined : 'default',
+                          ...(canModify
+                            ? {}
+                            : {
+                                '&:hover': { backgroundColor: 'transparent' },
+                              }),
+                        }}
+                        onClick={
+                          canModify ? () => navigate(`/scorecards/${row.id}/edit`) : undefined
+                        }
                       >
                         <Stack spacing={0.75} sx={{ minWidth: 0, flex: 1 }}>
                           <Stack
@@ -289,35 +303,37 @@ export default function ScorecardListPage() {
                           )}
                         </Stack>
 
-                        <Stack
-                          direction={{ xs: 'column', sm: 'row' }}
-                          spacing={1}
-                          sx={{ alignSelf: 'center', ml: 2 }}
-                        >
-                          <Button
-                            size="small"
-                            variant="outlined"
-                            onClick={(event) => {
-                              event.stopPropagation();
-                              navigate(`/scorecards/${row.id}/edit`);
-                            }}
+                        {canModify && (
+                          <Stack
+                            direction={{ xs: 'column', sm: 'row' }}
+                            spacing={1}
+                            sx={{ alignSelf: 'center', ml: 2 }}
                           >
-                            Edit
-                          </Button>
-                          <Button
-                            size="small"
-                            variant="outlined"
-                            color="error"
-                            startIcon={<DeleteIcon />}
-                            disabled={deletingId === row.id}
-                            onClick={(event) => {
-                              event.stopPropagation();
-                              void handleDelete(row);
-                            }}
-                          >
-                            Delete
-                          </Button>
-                        </Stack>
+                            <Button
+                              size="small"
+                              variant="outlined"
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                navigate(`/scorecards/${row.id}/edit`);
+                              }}
+                            >
+                              Edit
+                            </Button>
+                            <Button
+                              size="small"
+                              variant="outlined"
+                              color="error"
+                              startIcon={<DeleteIcon />}
+                              disabled={deletingId === row.id}
+                              onClick={(event) => {
+                                event.stopPropagation();
+                                void handleDelete(row);
+                              }}
+                            >
+                              Delete
+                            </Button>
+                          </Stack>
+                        )}
                       </ListItemButton>
                     </ListItem>
                     {idx < rows.length - 1 && <Divider />}
