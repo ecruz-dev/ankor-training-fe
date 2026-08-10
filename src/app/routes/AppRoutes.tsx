@@ -42,6 +42,19 @@ function RequireCoachOrAnyAdmin({
   return isCoachOrAnyAdmin(profile) ? children : <Navigate to={fallbackPath} replace />;
 }
 
+function RequireNonParent({
+  children,
+  fallbackPath = '/',
+}: {
+  children: JSX.Element;
+  fallbackPath?: string;
+}) {
+  const { loading, profile } = useAuth();
+  if (loading) return null;
+  const { isParent } = useRole(profile);
+  return isParent ? <Navigate to={fallbackPath} replace /> : children;
+}
+
 // Lazy-loaded pages
 const Login = lazy(() => import('../../features/auth/pages/Login'));
 const SignUp = lazy(() => import('../../features/auth/pages/SignUp'));
@@ -127,8 +140,8 @@ const NewJoinCodePage = lazy(() => import('../../features/join-codes/pages/NewJo
 function HomeIndexRoute() {
   const { loading, profile } = useAuth();
   if (loading) return null;
-  const { role, isAthlete, isCoach } = useRole(profile);
-  if (isAthlete || !role) {
+  const { role, isAthlete, isParent, isCoach } = useRole(profile);
+  if (isAthlete || isParent || !role) {
     return <HomeDashboardPage />;
   }
   if (isCoach) {
@@ -245,9 +258,23 @@ export default function AppRoutes() {
             }
           />
           <Route path="evaluations" element={<EvaluationsListPage />} />
-          <Route path="evaluations/create" element={<NewEvaluationDetailPage />} />
+          <Route
+            path="evaluations/create"
+            element={
+              <RequireCoachOrAnyAdmin fallbackPath="/evaluations">
+                <NewEvaluationDetailPage />
+              </RequireCoachOrAnyAdmin>
+            }
+          />
           <Route path="evaluations/:id" element={<ViewEvaluationPage />} />
-          <Route path="evaluations/:id/edit" element={<EditEvaluationPage />} />
+          <Route
+            path="evaluations/:id/edit"
+            element={
+              <RequireCoachOrAnyAdmin fallbackPath="/evaluations">
+                <EditEvaluationPage />
+              </RequireCoachOrAnyAdmin>
+            }
+          />
           <Route path="reports/evaluation-reports" element={<EvaluationReportListPage />} />
           <Route path="reports/evaluation-reports/:id" element={<EvaluationReportDetailPage />} />
           <Route
@@ -255,9 +282,23 @@ export default function AppRoutes() {
             element={<CoachEvaluationReportListPage />}
           />
           <Route path="/practice-plans" element={<PracticePlansListPage />} />
-          <Route path="/practice-plans/new" element={<NewPracticePlanPage />} />
+          <Route
+            path="/practice-plans/new"
+            element={
+              <RequireNonParent fallbackPath="/practice-plans">
+                <NewPracticePlanPage />
+              </RequireNonParent>
+            }
+          />
           <Route path="/practice-plans/:id" element={<ViewPracticePlanPage />} />
-          <Route path="/practice-plans/:id/edit" element={<EditPracticePlansPage />} />
+          <Route
+            path="/practice-plans/:id/edit"
+            element={
+              <RequireNonParent fallbackPath="/practice-plans">
+                <EditPracticePlansPage />
+              </RequireNonParent>
+            }
+          />
         </Route>
 
         {/* Fallback */}

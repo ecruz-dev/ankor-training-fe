@@ -28,7 +28,7 @@ export default function usePracticePlansListPage() {
   const { user, orgId: authOrgId, profile, loading: authLoading } = useAuth();
   const userId = user?.id ?? '';
   const orgId = authOrgId?.trim() || null;
-  const { isCoach } = useRole(profile);
+  const { isCoach, isParent } = useRole(profile);
 
   const [tab, setTab] = React.useState<PracticePlanListTabKey>('my');
   const [search, setSearch] = React.useState('');
@@ -130,7 +130,8 @@ export default function usePracticePlansListPage() {
 
   const activeLoading = authLoading || activeTabState.isLoading;
   const activeError = activeTabState.error;
-  const canEdit = canEditPracticePlanTab(tab, isCoach);
+  const canEdit = canEditPracticePlanTab(tab, isCoach, isParent);
+  const canCreate = !isParent && tab === 'my';
 
   return {
     tab,
@@ -141,6 +142,7 @@ export default function usePracticePlansListPage() {
     activeLoading,
     activeError,
     canEdit,
+    canCreate,
     visibleTabKeys,
   };
 }

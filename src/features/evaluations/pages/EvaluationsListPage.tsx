@@ -9,6 +9,7 @@ import EvaluationsListTable from '../components/list/EvaluationsListTable';
 import { useEvaluationsList } from '../hooks/useEvaluationsList';
 import { filterEvaluationRows } from '../utils/filterEvaluationRows';
 import { useAuth } from '../../../app/providers/AuthProvider';
+import { isCoachOrAnyAdmin } from '../../../shared/auth/roles';
 import { deleteEvaluation, type EvaluationListRow } from '../api/evaluationsApi';
 
 export default function EvaluationsListPage() {
@@ -23,6 +24,7 @@ export default function EvaluationsListPage() {
   const [deletingId, setDeletingId] = React.useState<string | null>(null);
   const [deleteError, setDeleteError] = React.useState<string | null>(null);
   const isLoading = loading || authLoading;
+  const canModify = !authLoading && isCoachOrAnyAdmin(profile);
 
   const filteredRows = React.useMemo(
     () => filterEvaluationRows(rows, search).filter((row) => !deletedIds.has(row.id)),
@@ -85,7 +87,10 @@ export default function EvaluationsListPage() {
   return (
     <Box sx={{ p: { xs: 2, md: 3 } }}>
       <Stack spacing={3}>
-        <EvaluationsListHeader isMobile={isMobile} onCreate={handleCreate} />
+        <EvaluationsListHeader
+          isMobile={isMobile}
+          onCreate={canModify ? handleCreate : undefined}
+        />
         <EvaluationsListFilters search={search} onSearchChange={setSearch} />
 
         {error || deleteError ? (
@@ -113,8 +118,8 @@ export default function EvaluationsListPage() {
             rows={filteredRows}
             loading={isLoading}
             onView={handleView}
-            onEdit={handleEdit}
-            onDelete={handleDelete}
+            onEdit={canModify ? handleEdit : undefined}
+            onDelete={canModify ? handleDelete : undefined}
             deletingId={deletingId}
           />
         ) : (
@@ -122,8 +127,8 @@ export default function EvaluationsListPage() {
             rows={filteredRows}
             loading={isLoading}
             onView={handleView}
-            onEdit={handleEdit}
-            onDelete={handleDelete}
+            onEdit={canModify ? handleEdit : undefined}
+            onDelete={canModify ? handleDelete : undefined}
             deletingId={deletingId}
           />
         )}

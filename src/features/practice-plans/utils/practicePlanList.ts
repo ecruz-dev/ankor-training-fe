@@ -28,7 +28,12 @@ export const filterAndSortPlans = (
 export const canViewOrgPracticePlans = (profile?: AuthLoginUser | null): boolean =>
   isAnyAdmin(profile);
 
-export const canEditPracticePlanTab = (tab: PracticePlanListTabKey, isCoach: boolean): boolean => {
+export const canEditPracticePlanTab = (
+  tab: PracticePlanListTabKey,
+  isCoach: boolean,
+  isParent = false,
+): boolean => {
+  if (isParent) return false;
   if (tab === 'prebuilt' || tab === 'org') return false;
   return tab !== 'invited' || isCoach;
 };

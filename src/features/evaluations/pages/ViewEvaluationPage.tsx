@@ -14,6 +14,7 @@ import { useTheme } from '@mui/material/styles';
 import { DataGrid, GridColDef } from '@mui/x-data-grid';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../../app/providers/AuthProvider';
+import { isCoachOrAnyAdmin } from '../../../shared/auth/roles';
 import { getEvaluationById, type EvaluationDetailRow } from '../api/evaluationsApi';
 import { listScorecardSubskillsByCategory } from '../../scorecards/services/scorecardService';
 import type { Athlete, EvaluationsState, ScorecardCategory, ScorecardSubskill } from '../types';
@@ -32,7 +33,7 @@ export default function ViewEvaluationPage() {
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const { profile, loading: authLoading } = useAuth();
   const orgId = profile?.default_org_id?.trim() || null;
-  const isAthlete = profile?.role === 'athlete';
+  const canModify = !authLoading && isCoachOrAnyAdmin(profile);
 
   const [meta, setMeta] = React.useState<EvaluationMeta | null>(null);
   const [categories, setCategories] = React.useState<ScorecardCategory[]>([]);
@@ -261,7 +262,7 @@ export default function ViewEvaluationPage() {
             <Button variant="outlined" onClick={() => navigate('/evaluations')}>
               Back
             </Button>
-            {!isAthlete ? (
+            {canModify ? (
               <Button variant="contained" onClick={() => navigate(`/evaluations/${id}/edit`)}>
                 Edit evaluation
               </Button>
