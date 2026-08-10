@@ -61,10 +61,19 @@ export const useRole = (data?: RolesData | null) => {
   return { role, orgRole, isAdmin, isCoach, isAthlete, isParent, isSysAdmin, isAnyAdmin };
 };
 
-export const isAnyAdmin = (data?: RolesData | null) => {
-  const parsedRole = parseRole(data?.role);
-  if (parsedRole === 'sys-admin') return true;
+const checkRoles = (data: RolesData | null | undefined, roles: (OrgRole | Role)[]): boolean => {
+  if (!data) return false;
+
+  if (roles.includes('sys-admin') && parseRole(data?.role) === 'sys-admin') return true;
 
   const parsedOrgRole = parseOrgRole(data?.org_role);
-  return parsedOrgRole === 'admin' || parsedOrgRole === 'owner';
+  return !!parsedOrgRole && roles.includes(parsedOrgRole);
+};
+
+export const isAnyAdmin = (data?: RolesData | null) => {
+  return checkRoles(data, ['admin', 'owner', 'sys-admin']);
+};
+
+export const isCoachOrAnyAdmin = (data?: RolesData | null) => {
+  return checkRoles(data, ['coach', 'admin', 'owner', 'sys-admin']);
 };

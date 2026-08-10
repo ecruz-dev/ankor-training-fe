@@ -2,7 +2,7 @@
 import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from '../providers/AuthProvider';
-import { isAnyAdmin, useRole } from '../../shared/auth/roles';
+import { isAnyAdmin, isCoachOrAnyAdmin, useRole } from '../../shared/auth/roles';
 
 // Centralize paths here (kept local to this file)
 export const PATHS = {
@@ -18,7 +18,7 @@ function RequireAuth({ children }: { children: JSX.Element }) {
   return isAuthenticated ? children : <Navigate to={PATHS.signIn} replace />;
 }
 
-function RequireAdmin({
+function RequireAnyAdmin({
   children,
   fallbackPath = '/',
 }: {
@@ -28,6 +28,18 @@ function RequireAdmin({
   const { loading, profile } = useAuth();
   if (loading) return null;
   return isAnyAdmin(profile) ? children : <Navigate to={fallbackPath} replace />;
+}
+
+function RequireCoachOrAnyAdmin({
+  children,
+  fallbackPath = '/',
+}: {
+  children: JSX.Element;
+  fallbackPath?: string;
+}) {
+  const { loading, profile } = useAuth();
+  if (loading) return null;
+  return isCoachOrAnyAdmin(profile) ? children : <Navigate to={fallbackPath} replace />;
 }
 
 // Lazy-loaded pages
@@ -112,20 +124,20 @@ const EditPracticePlansPage = lazy(
 const JoinCodesListPage = lazy(() => import('../../features/join-codes/pages/JoinCodesListPage'));
 const NewJoinCodePage = lazy(() => import('../../features/join-codes/pages/NewJoinCodePage'));
 
-export default function AppRoutes() {
-  function HomeIndexRoute() {
-    const { loading, profile } = useAuth();
-    if (loading) return null;
-    const { role, isAthlete, isCoach } = useRole(profile);
-    if (isAthlete || !role) {
-      return <HomeDashboardPage />;
-    }
-    if (isCoach) {
-      return <CoachHomePage />;
-    }
-    return <Navigate to="/evaluations" replace />;
+function HomeIndexRoute() {
+  const { loading, profile } = useAuth();
+  if (loading) return null;
+  const { role, isAthlete, isCoach } = useRole(profile);
+  if (isAthlete || !role) {
+    return <HomeDashboardPage />;
   }
+  if (isCoach) {
+    return <CoachHomePage />;
+  }
+  return <Navigate to="/evaluations" replace />;
+}
 
+export default function AppRoutes() {
   return (
     <Suspense fallback={null /* or a spinner */}>
       <Routes>
@@ -164,35 +176,35 @@ export default function AppRoutes() {
           <Route
             path="skills/new"
             element={
-              <RequireAdmin fallbackPath="/skills">
+              <RequireAnyAdmin fallbackPath="/skills">
                 <NewSkillPage />
-              </RequireAdmin>
+              </RequireAnyAdmin>
             }
           />
           <Route path="skills/:id" element={<SkillDetailViewPage />} />
           <Route
             path="skills/:id/edit"
             element={
-              <RequireAdmin fallbackPath="/skills">
+              <RequireAnyAdmin fallbackPath="/skills">
                 <SkillEditPage />
-              </RequireAdmin>
+              </RequireAnyAdmin>
             }
           />
           <Route path="scorecards" element={<ScorecardListPage />} />
           <Route
             path="scorecards/new"
             element={
-              <RequireAdmin fallbackPath="/scorecards">
+              <RequireAnyAdmin fallbackPath="/scorecards">
                 <NewScorecardPage />
-              </RequireAdmin>
+              </RequireAnyAdmin>
             }
           />
           <Route
             path="scorecards/:id/edit"
             element={
-              <RequireAdmin fallbackPath="/scorecards">
+              <RequireAnyAdmin fallbackPath="/scorecards">
                 <EditScorecardPage />
-              </RequireAdmin>
+              </RequireAnyAdmin>
             }
           />
 
@@ -215,14 +227,21 @@ export default function AppRoutes() {
           <Route path="easy-join-codes" element={<JoinCodesListPage />} />
           <Route path="easy-join-codes/new" element={<NewJoinCodePage />} />
           <Route path="drills" element={<DrillsPage />} />
-          <Route path="drills/new" element={<NewDrillPage />} />
+          <Route
+            path="drills/new"
+            element={
+              <RequireCoachOrAnyAdmin fallbackPath="/drills">
+                <NewDrillPage />
+              </RequireCoachOrAnyAdmin>
+            }
+          />
           <Route path="drills/:id" element={<ViewDrillPage />} />
           <Route
             path="drills/:id/edit"
             element={
-              <RequireAdmin fallbackPath="/drills">
+              <RequireCoachOrAnyAdmin fallbackPath="/drills">
                 <EditDrillPage />
-              </RequireAdmin>
+              </RequireCoachOrAnyAdmin>
             }
           />
           <Route path="evaluations" element={<EvaluationsListPage />} />

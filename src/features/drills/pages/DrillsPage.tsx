@@ -1,7 +1,7 @@
 import { Box, Stack, Paper, Typography, Pagination } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../app/providers/AuthProvider';
-import { isAnyAdmin } from '../../../shared/auth/roles';
+import { isCoachOrAnyAdmin } from '../../../shared/auth/roles';
 import DrillsCardGrid from '../components/list/DrillsCardGrid';
 import DrillsFiltersPanel from '../components/list/DrillsFiltersPanel';
 import DrillsListHeader from '../components/list/DrillsListHeader';
@@ -36,14 +36,14 @@ export default function DrillsPage() {
     openPlay,
     closePlay,
   } = useDrillsList();
-  const canEdit = !authLoading && isAnyAdmin(profile);
+  const canModify = !authLoading && isCoachOrAnyAdmin(profile);
 
   return (
     <Box sx={{ px: { xs: 2, md: 3 }, py: { xs: 2, md: 3 } }}>
       <Stack spacing={2.5} sx={{ maxWidth: 1200, mx: 'auto' }}>
         <DrillsListHeader
           totalCount={totalCount}
-          onCreate={() => navigate('/drills/new')}
+          onCreate={canModify ? () => navigate('/drills/new') : undefined}
           onClear={clearAll}
         />
 
@@ -91,7 +91,7 @@ export default function DrillsPage() {
             onOpenPlay={openPlay}
             onView={(drillId) => navigate(`/drills/${drillId}`)}
             onEdit={(drillId) => navigate(`/drills/${drillId}/edit`)}
-            canEdit={canEdit}
+            canEdit={canModify}
           />
         )}
 

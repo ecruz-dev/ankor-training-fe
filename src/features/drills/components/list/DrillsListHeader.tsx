@@ -2,8 +2,8 @@ import { Box, Stack, Typography, Button } from '@mui/material';
 
 type DrillsListHeaderProps = {
   totalCount: number;
-  onCreate: () => void;
-  onClear: () => void;
+  onCreate?: () => void;
+  onClear?: () => void;
 };
 
 export default function DrillsListHeader({ totalCount, onCreate, onClear }: DrillsListHeaderProps) {
@@ -22,14 +22,20 @@ export default function DrillsListHeader({ totalCount, onCreate, onClear }: Dril
           {totalCount} drills
         </Typography>
       </Box>
-      <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-        <Button variant="contained" onClick={onCreate}>
-          Create drill
-        </Button>
-        <Button variant="outlined" onClick={onClear}>
-          Clear filters
-        </Button>
-      </Stack>
+      {(onCreate || onClear) && (
+        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
+          {onCreate && (
+            <Button variant="contained" onClick={onCreate}>
+              Create drill
+            </Button>
+          )}
+          {onClear && (
+            <Button variant="outlined" onClick={onClear}>
+              Clear filters
+            </Button>
+          )}
+        </Stack>
+      )}
     </Stack>
   );
 }
