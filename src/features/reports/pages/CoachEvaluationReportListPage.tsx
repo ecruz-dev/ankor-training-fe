@@ -7,6 +7,7 @@ import { EvaluationReportListLayout } from '../components/EvaluationReportListLa
 import { useEvaluationReportFilters } from '../hooks/useEvaluationReportFilters';
 import { useReportList } from '../hooks/useReportList';
 import type { EvaluationReportSummary } from '../types';
+import { buildEvaluationReportPath } from '../utils/buildEvaluationReportPath';
 
 export default function CoachEvaluationReportListPage() {
   const navigate = useNavigate();
@@ -36,11 +37,7 @@ export default function CoachEvaluationReportListPage() {
   );
 
   const handleViewReport = (report: EvaluationReportSummary) => {
-    const params = new URLSearchParams();
-    if (report.athleteId) params.set('athleteId', report.athleteId);
-    params.set('returnTo', 'coach');
-    const query = params.toString();
-    navigate(`/reports/evaluation-reports/${report.id}${query ? `?${query}` : ''}`);
+    navigate(buildEvaluationReportPath(report, { returnTo: 'coach' }));
   };
 
   return (

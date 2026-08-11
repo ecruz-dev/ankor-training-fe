@@ -6,6 +6,7 @@ import { EvaluationReportListContent } from '../components/EvaluationReportListC
 import { EvaluationReportListLayout } from '../components/EvaluationReportListLayout';
 import { useReportList } from '../hooks/useReportList';
 import type { EvaluationReportSummary } from '../types';
+import { buildEvaluationReportPath } from '../utils/buildEvaluationReportPath';
 
 export default function EvaluationReportListPage() {
   const navigate = useNavigate();
@@ -43,14 +44,7 @@ export default function EvaluationReportListPage() {
   });
 
   const handleViewReport = (report: EvaluationReportSummary) => {
-    if (isParent && report.athleteId) {
-      const params = new URLSearchParams();
-      params.set('athleteId', report.athleteId);
-      const query = params.toString();
-      navigate(`/reports/evaluation-reports/${report.id}${query ? `?${query}` : ''}`);
-      return;
-    }
-    navigate(`/reports/evaluation-reports/${report.id}`);
+    navigate(buildEvaluationReportPath(report));
   };
 
   return (
