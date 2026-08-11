@@ -1,4 +1,5 @@
-import { isAdminRole } from '../../../shared/auth/roles';
+import { isAnyAdmin } from '../../../shared/auth/roles';
+import { AuthLoginUser } from '../../settings/services/usersService';
 import type { PracticePlan } from '../services/practicePlanService';
 import type { PracticePlanListTabKey, PracticePlanRow } from '../types';
 
@@ -24,20 +25,24 @@ export const filterAndSortPlans = (
   );
 };
 
-export const canViewOrgPracticePlans = (rawRole?: string | null): boolean => isAdminRole(rawRole);
+export const canViewOrgPracticePlans = (profile?: AuthLoginUser | null): boolean =>
+  isAnyAdmin(profile);
 
 export const canEditPracticePlanTab = (
   tab: PracticePlanListTabKey,
   isCoach: boolean,
+  isParent = false,
 ): boolean => {
+  if (isParent) return false;
   if (tab === 'prebuilt' || tab === 'org') return false;
   return tab !== 'invited' || isCoach;
 };
 
 export const getVisiblePracticePlanTabKeys = (
-  rawRole?: string | null,
+  profile?: AuthLoginUser | null,
 ): PracticePlanListTabKey[] => {
   const keys: PracticePlanListTabKey[] = ['my', 'invited', 'prebuilt'];
-  if (canViewOrgPracticePlans(rawRole)) keys.push('org');
+  if (canViewOrgPracticePlans(profile)) keys.push('org');
   return keys;
 };
+

@@ -2,7 +2,7 @@
 
 type EvaluationsListHeaderProps = {
   isMobile: boolean;
-  onCreate: () => void;
+  onCreate?: () => void;
 };
 
 export default function EvaluationsListHeader({ isMobile, onCreate }: EvaluationsListHeaderProps) {
@@ -17,9 +17,11 @@ export default function EvaluationsListHeader({ isMobile, onCreate }: Evaluation
         Evaluations
       </Typography>
 
-      <Button fullWidth={isMobile} variant="contained" onClick={onCreate}>
-        Create Evaluation
-      </Button>
+      {onCreate && (
+        <Button fullWidth={isMobile} variant="contained" onClick={onCreate}>
+          Create Evaluation
+        </Button>
+      )}
     </Stack>
   );
 }

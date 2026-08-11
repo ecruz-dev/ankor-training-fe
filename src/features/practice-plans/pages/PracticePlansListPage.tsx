@@ -44,6 +44,7 @@ export default function PracticePlansListPage() {
     activeLoading,
     activeError,
     canEdit,
+    canCreate,
     visibleTabKeys,
   } = usePracticePlansListPage();
 
@@ -92,7 +93,7 @@ export default function PracticePlansListPage() {
             {PRACTICE_PLAN_LIST_TABS[tab].label}
           </Typography>
 
-          {tab === 'my' && (
+          {canCreate && (
             <IconButton
               onClick={onCreate}
               aria-label="create plan"

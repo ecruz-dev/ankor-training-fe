@@ -10,8 +10,8 @@ type EvaluationsListTableProps = {
   rows: EvaluationListRow[];
   loading: boolean;
   onView: (id: string) => void;
-  onEdit: (id: string) => void;
-  onDelete: (row: EvaluationListRow) => void;
+  onEdit?: (id: string) => void;
+  onDelete?: (row: EvaluationListRow) => void;
   deletingId: string | null;
 };
 
@@ -65,7 +65,7 @@ export default function EvaluationsListTable({
         headerName: 'Actions',
         sortable: false,
         filterable: false,
-        width: 320,
+        width: onEdit || onDelete ? 320 : 120,
         align: 'center',
         headerAlign: 'center',
         renderCell: (params) => {
@@ -83,29 +83,33 @@ export default function EvaluationsListTable({
               >
                 View
               </Button>
-              <Button
-                size="small"
-                variant="contained"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onEdit(row.id);
-                }}
-              >
-                Edit
-              </Button>
-              <Button
-                size="small"
-                variant="outlined"
-                color="error"
-                startIcon={<DeleteIcon />}
-                disabled={deletingId === row.id}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onDelete(row);
-                }}
-              >
-                Delete
-              </Button>
+              {onEdit && (
+                <Button
+                  size="small"
+                  variant="contained"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onEdit(row.id);
+                  }}
+                >
+                  Edit
+                </Button>
+              )}
+              {onDelete && (
+                <Button
+                  size="small"
+                  variant="outlined"
+                  color="error"
+                  startIcon={<DeleteIcon />}
+                  disabled={deletingId === row.id}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onDelete(row);
+                  }}
+                >
+                  Delete
+                </Button>
+              )}
             </Stack>
           );
         },
