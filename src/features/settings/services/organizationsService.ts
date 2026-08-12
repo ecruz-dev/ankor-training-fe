@@ -10,6 +10,16 @@ export type OrganizationListItem = {
   maxBelowThresholdRatingsAllowed: number | null;
   maxWorkoutReps: number | null;
   sport_id: string | null;
+  sport_name: string | null;
+  owner: {
+    user_id: string;
+    full_name: string;
+    email: string;
+  } | null;
+  teams_count: number;
+  athletes_count: number;
+  coaches_count: number;
+  address?: string | null;
   created_at: string;
   updated_at: string;
 };
