@@ -49,9 +49,13 @@ export default function InviteUsersDialog({
   const [inviteSendError, setInviteSendError] = React.useState<string | null>(null);
   const [inviteSaving, setInviteSaving] = React.useState(false);
   const [inviteResult, setInviteResult] = React.useState<string | null>(null);
+  const [inviteEmailFailed, setInviteEmailFailed] = React.useState<
+    Array<{ email: string; error: string }>
+  >([]);
   const [inviteSelectedIds, setInviteSelectedIds] = React.useState<string[]>([]);
   const [toastOpen, setToastOpen] = React.useState(false);
   const [toastMessage, setToastMessage] = React.useState('');
+  const [toastSeverity, setToastSeverity] = React.useState<'success' | 'warning' | 'info'>('success');
 
   const resolvedOrgId = (orgId ?? '').trim();
   const resolvedPlanId = (planId ?? '').trim();
@@ -64,6 +68,7 @@ export default function InviteUsersDialog({
     setInviteLoadError(null);
     setInviteSendError(null);
     setInviteResult(null);
+    setInviteEmailFailed([]);
   }, [open]);
 
   React.useEffect(() => {
@@ -152,6 +157,7 @@ export default function InviteUsersDialog({
     setInviteSaving(true);
     setInviteSendError(null);
     setInviteResult(null);
+    setInviteEmailFailed([]);
 
     try {
       const result = await invitePlanUsers(resolvedPlanId, resolvedOrgId, {
@@ -161,13 +167,52 @@ export default function InviteUsersDialog({
 
       const invitedCount = result.invited_user_ids.length;
       const skippedCount = result.skipped_user_ids.length;
-      const message = `Invited ${invitedCount} user${invitedCount === 1 ? '' : 's'}${
-        skippedCount > 0 ? `. Skipped ${skippedCount}.` : '.'
-      }`;
+      const emailSentCount = result.email_sent_count;
+      const emailFailed = result.email_failed;
+      const emailFailedCount = emailFailed.length;
 
-      setInviteResult(message);
+      const parts = [
+        `Invited ${invitedCount} user${invitedCount === 1 ? '' : 's'}`,
+        skippedCount > 0 ? `skipped ${skippedCount}` : null,
+        `emails sent ${emailSentCount}`,
+        emailFailedCount > 0 ? `emails failed ${emailFailedCount}` : null,
+      ].filter(Boolean);
+
+      setInviteResult(`${parts.join('. ')}.`);
+      setInviteEmailFailed(
+        emailFailed.map((failure) => ({
+          email: failure.email,
+          error: failure.error,
+        })),
+      );
       setInviteSelectedIds([]);
-      setToastMessage('Invites have been sent successfully.');
+
+      if (emailFailedCount > 0) {
+        const failedList = emailFailed
+          .map((failure) => failure.email)
+          .filter(Boolean)
+          .join(', ');
+        setToastSeverity('warning');
+        setToastMessage(
+          `Invites saved. Emails sent: ${emailSentCount}. Failed: ${emailFailedCount}${
+            failedList ? ` (${failedList})` : ''
+          }.`,
+        );
+        setToastOpen(true);
+        return;
+      }
+
+      if (invitedCount === 0) {
+        setToastSeverity('info');
+        setToastMessage(
+          skippedCount > 0
+            ? `No new invites. Skipped ${skippedCount} existing member${skippedCount === 1 ? '' : 's'}.`
+            : 'No new invites were sent.',
+        );
+      } else {
+        setToastSeverity('success');
+        setToastMessage(`Invites saved. Emails sent: ${emailSentCount}.`);
+      }
       setToastOpen(true);
       onClose();
     } catch (err: any) {
@@ -294,6 +339,21 @@ export default function InviteUsersDialog({
               )}
             </Stack>
 
+            {inviteEmailFailed.length > 0 && (
+              <Alert severity="warning" variant="outlined">
+                <Typography variant="body2" fontWeight={700} sx={{ mb: 0.5 }}>
+                  Members were added and notified in-app. Email failed for:
+                </Typography>
+                <Stack component="ul" spacing={0.25} sx={{ m: 0, pl: 2 }}>
+                  {inviteEmailFailed.map((failure) => (
+                    <Typography component="li" key={`${failure.email}:${failure.error}`} variant="body2">
+                      {failure.email}
+                    </Typography>
+                  ))}
+                </Stack>
+              </Alert>
+            )}
+
             {inviteSendError && (
               <Typography variant="caption" color="error">
                 {inviteSendError}
@@ -321,7 +381,7 @@ export default function InviteUsersDialog({
       >
         <Alert
           onClose={() => setToastOpen(false)}
-          severity="success"
+          severity={toastSeverity}
           variant="filled"
           sx={{ width: '100%' }}
         >

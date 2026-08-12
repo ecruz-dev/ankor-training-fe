@@ -85,10 +85,18 @@ export type InvitePlanInput = {
   added_by?: string | null;
 };
 
+export type InvitePlanEmailFailure = {
+  user_id: string;
+  email: string;
+  error: string;
+};
+
 export type InvitePlanResult = {
   plan_id: string;
   invited_user_ids: string[];
   skipped_user_ids: string[];
+  email_sent_count: number;
+  email_failed: InvitePlanEmailFailure[];
 };
 
 export type InvitePlanResponse =
@@ -97,6 +105,8 @@ export type InvitePlanResponse =
       plan_id: string;
       invited_user_ids: string[];
       skipped_user_ids?: string[];
+      email_sent_count?: number;
+      email_failed?: InvitePlanEmailFailure[];
     }
   | { ok: false; error: string };
 
@@ -148,6 +158,36 @@ function normalizeStringArray(raw: unknown): string[] {
     if (seen.has(trimmed)) continue;
     seen.add(trimmed);
     out.push(trimmed);
+  }
+  return out;
+}
+
+function normalizeEmailSentCount(raw: unknown): number {
+  if (typeof raw === 'number' && Number.isFinite(raw) && raw >= 0) {
+    return Math.floor(raw);
+  }
+  if (typeof raw === 'string' && raw.trim()) {
+    const parsed = Number(raw.trim());
+    if (Number.isFinite(parsed) && parsed >= 0) return Math.floor(parsed);
+  }
+  return 0;
+}
+
+function normalizeEmailFailed(raw: unknown): InvitePlanEmailFailure[] {
+  if (!Array.isArray(raw)) return [];
+  const out: InvitePlanEmailFailure[] = [];
+  for (const entry of raw) {
+    if (!entry || typeof entry !== 'object') continue;
+    const row = entry as Record<string, unknown>;
+    const email = typeof row.email === 'string' ? row.email.trim() : '';
+    const error = typeof row.error === 'string' ? row.error.trim() : '';
+    const user_id = typeof row.user_id === 'string' ? row.user_id.trim() : '';
+    if (!email && !error && !user_id) continue;
+    out.push({
+      user_id,
+      email: email || '(unknown)',
+      error: error || 'Email delivery failed',
+    });
   }
   return out;
 }
@@ -698,5 +738,7 @@ export async function invitePlanUsers(
     plan_id: typeof (data as any)?.plan_id === 'string' ? (data as any).plan_id : planId,
     invited_user_ids: normalizeStringArray((data as any)?.invited_user_ids),
     skipped_user_ids: normalizeStringArray((data as any)?.skipped_user_ids),
+    email_sent_count: normalizeEmailSentCount((data as any)?.email_sent_count),
+    email_failed: normalizeEmailFailed((data as any)?.email_failed),
   };
 }
