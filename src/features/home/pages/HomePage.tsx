@@ -232,9 +232,9 @@ function UserProfileMenu({ user, onLogout }: { user: User; onLogout?: () => void
         </Box>
         <Divider />
 
-        <MenuItem onClick={handleClose}>
+        {/* <MenuItem onClick={handleClose}>
           <ListItemText primary="View profile" />
-        </MenuItem>
+        </MenuItem> */}
         <MenuItem onClick={handleLogoutClick}>
           <ListItemText primary="Log out" />
         </MenuItem>
