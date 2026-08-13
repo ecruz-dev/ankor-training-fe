@@ -189,28 +189,30 @@ export default function OrganizationProfilePage() {
   const columns = React.useMemo<GridColDef<OrgRow>[]>(
     () => [
       { field: 'name', headerName: 'Organization', flex: 1.4, minWidth: 200 },
-      { field: 'slug', headerName: 'Slug', flex: 1, minWidth: 160 },
+      { field: 'sport_name', headerName: 'Sport', width: 140 },
       {
-        field: 'program_gender',
-        headerName: 'Program Gender',
-        width: 140,
-        valueFormatter: (p) => p.value?.toString().replace(/^./, (c) => c.toUpperCase()),
+        field: 'owner',
+        headerName: 'Admin (Owner)',
+        flex: 1.2,
+        minWidth: 220,
+        renderCell: (params: GridRenderCellParams<OrgRow>) => {
+          const owner = params.row.owner;
+          if (!owner) return '—';
+          return (
+            <Stack direction="column" spacing={0} justifyContent="center" sx={{ py: 1 }}>
+              <Typography variant="body2" fontWeight={500}>
+                {owner.full_name}
+              </Typography>
+              <Typography variant="caption" color="text.secondary">
+                {owner.email}
+              </Typography>
+            </Stack>
+          );
+        },
       },
-      { field: 'sport_mode', headerName: 'Sport Mode', width: 120 },
-      {
-        field: 'created_at',
-        headerName: 'Created',
-        minWidth: 200,
-        flex: 1,
-        valueFormatter: (p) => fmtDate(p.value as string),
-      },
-      {
-        field: 'updated_at',
-        headerName: 'Updated',
-        minWidth: 200,
-        flex: 1,
-        valueFormatter: (p) => fmtDate(p.value as string),
-      },
+      { field: 'teams_count', headerName: 'Teams', width: 100, align: 'center', headerAlign: 'center' },
+      { field: 'athletes_count', headerName: 'Athletes', width: 100, align: 'center', headerAlign: 'center' },
+      { field: 'coaches_count', headerName: 'Coaches', width: 100, align: 'center', headerAlign: 'center' },
       {
         field: 'actions',
         headerName: 'Actions',
