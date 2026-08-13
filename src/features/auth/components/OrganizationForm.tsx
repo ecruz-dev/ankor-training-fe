@@ -51,6 +51,7 @@ export default function OrganizationForm({ form }: Props) {
         />
       </FormGrid>
 
+      {/*
       <FormGrid size={{ xs: 12 }}>
         <FormLabel htmlFor="address1" required>Address line 1</FormLabel>
         <OutlinedInput
@@ -147,6 +148,7 @@ export default function OrganizationForm({ form }: Props) {
           size="small"
         />
       </FormGrid>
+      */}
     </Grid>
   );
 }

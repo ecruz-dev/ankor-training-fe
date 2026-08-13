@@ -54,11 +54,11 @@ const STEP_0_FIELDS = {
 
 const STEP_1_FIELDS = {
   organizationName: { label: 'Organization Name', required: true },
-  address1: { label: 'Address', required: true },
-  city: { label: 'City', required: true },
-  state: { label: 'State', required: true },
-  zip: { label: 'Zip Code', required: true },
-  country: { label: 'Country', required: true },
+  // address1: { label: 'Address', required: true },
+  // city: { label: 'City', required: true },
+  // state: { label: 'State', required: true },
+  // zip: { label: 'Zip Code', required: true },
+  // country: { label: 'Country', required: true },
 } as const;
 
 const ALL_FIELDS = { ...STEP_0_FIELDS, ...STEP_1_FIELDS };
