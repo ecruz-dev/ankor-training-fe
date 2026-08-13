@@ -190,7 +190,6 @@ export default function OrganizationProfilePage() {
     () => [
       { field: 'name', headerName: 'Organization', flex: 1.4, minWidth: 200 },
       { field: 'sport_name', headerName: 'Sport', width: 140 },
-      // { field: 'address', headerName: 'Address', flex: 1, minWidth: 180 },
       {
         field: 'owner',
         headerName: 'Admin (Owner)',
