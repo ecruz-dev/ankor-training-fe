@@ -21,6 +21,9 @@ type Props = {
 
 type TextFieldProps = React.ComponentProps<typeof TextField>;
 
+const ATHLETE_EMAIL_HINT =
+  "If your child doesn't have their own email, use your own email with a '+' and their name — for example: parent+emma@gmail.com. All messages for your child's account will still be delivered to your regular inbox. If you have a Gmail address, we recommend using it, since this format works best with Gmail.";
+
 const getSafeNumberValue = (value: string) => {
   const numValue = Number(value);
   return Number.isNaN(numValue) ? 0 : numValue;
@@ -88,6 +91,7 @@ export const AthleteSignUpForm = ({ data, config, onSubmit, onChangeRole }: Prop
         autoComplete: 'email',
         required: true,
         placeholder: 'your@email.com',
+        helperText: state.errors.email || ATHLETE_EMAIL_HINT,
       })}
 
       {renderTextField('parentEmail', {
