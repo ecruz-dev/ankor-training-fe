@@ -3,6 +3,7 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from '../providers/AuthProvider';
 import { isAnyAdmin, isCoachOrAnyAdmin, useRole } from '../../shared/auth/roles';
+import { TERMS_PATH } from '../../features/legal/constants';
 
 // Centralize paths here (kept local to this file)
 export const PATHS = {
@@ -10,6 +11,7 @@ export const PATHS = {
   signUp: '/sign-up',
   orgSignUp: '/org-signup',
   activate: '/activate',
+  terms: TERMS_PATH,
 } as const;
 
 function RequireAuth({ children }: { children: JSX.Element }) {
@@ -61,6 +63,7 @@ const SignUp = lazy(() => import('../../features/auth/pages/SignUp'));
 const OrgSignUp = lazy(() => import('../../features/auth/pages/OrgSignUp'));
 const ResetPasswordPage = lazy(() => import('../../features/auth/pages/ResetPasswordPage'));
 const ActivateParentPage = lazy(() => import('../../features/auth/pages/ActivateParentPage'));
+const TermsOfServicePage = lazy(() => import('../../features/legal/pages/TermsOfServicePage'));
 
 // App shell + feature pages
 const HomeLayout = lazy(() => import('../../features/home/pages/HomePage'));
@@ -160,6 +163,7 @@ export default function AppRoutes() {
         <Route path={PATHS.orgSignUp} element={<OrgSignUp />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path={PATHS.activate} element={<ActivateParentPage />} />
+        <Route path={PATHS.terms} element={<TermsOfServicePage />} />
 
         {/* App shell with side nav & app bar */}
         <Route

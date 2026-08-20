@@ -9,6 +9,7 @@ import { useForm } from '../../../../lib/common/form/useForm';
 import { CoachSignUp, makeCoachInput, Role } from '../../services/signupService';
 import { RoleField } from './RoleField';
 import { TextFormField } from './TextFormField';
+import { TermsAcceptanceLabel } from '../../../legal/components/TermsAcceptanceLabel';
 
 type Props = {
   data: CoachSignUpFormData;
@@ -123,7 +124,7 @@ export const CoachSignUpForm = ({ data, config, onSubmit, onChangeRole }: Props)
             onChange={(e) => handleChange('termsAccepted', e.target.checked)}
           />
         }
-        label="I agree to the Terms of Service and Privacy Policy."
+        label={<TermsAcceptanceLabel />}
       />
 
       <Button sx={{ gridColumn: { sm: '1 / -1' } }} type="submit" fullWidth variant="contained">

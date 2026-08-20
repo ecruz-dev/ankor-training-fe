@@ -11,6 +11,7 @@ import { makeAthleteInput, type AthleteSignUp, type Role } from '../../services/
 import { RoleField } from './RoleField';
 import { TextFormField } from './TextFormField';
 import { usePositions } from './usePositions';
+import { TermsAcceptanceLabel } from '../../../legal/components/TermsAcceptanceLabel';
 
 type Props = {
   data: AthleteSignUpFormData;
@@ -170,7 +171,7 @@ export const AthleteSignUpForm = ({ data, config, onSubmit, onChangeRole }: Prop
             onChange={(e) => handleChange('termsAccepted', e.target.checked)}
           />
         }
-        label="I agree to the Terms of Service and Privacy Policy."
+        label={<TermsAcceptanceLabel />}
       />
 
       <Button sx={{ gridColumn: { sm: '1 / -1' } }} type="submit" fullWidth variant="contained">
