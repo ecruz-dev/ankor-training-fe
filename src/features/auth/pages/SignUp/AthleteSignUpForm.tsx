@@ -20,7 +20,9 @@ type Props = {
   onChangeRole: (role: Role, data: AthleteSignUpFormData) => void;
 };
 
-type TextFieldProps = React.ComponentProps<typeof TextField>;
+type TextFieldProps = React.ComponentProps<typeof TextField> & {
+  infoTooltip?: string;
+};
 
 const ATHLETE_EMAIL_HINT =
   "If your child doesn't have their own email, use your own email with a '+' and their name — for example: parent+emma@gmail.com. All messages for your child's account will still be delivered to your regular inbox. If you have a Gmail address, we recommend using it, since this format works best with Gmail.";
@@ -92,7 +94,7 @@ export const AthleteSignUpForm = ({ data, config, onSubmit, onChangeRole }: Prop
         autoComplete: 'email',
         required: true,
         placeholder: 'your@email.com',
-        helperText: state.errors.email || ATHLETE_EMAIL_HINT,
+        infoTooltip: ATHLETE_EMAIL_HINT,
       })}
 
       {renderTextField('parentEmail', {
