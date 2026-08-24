@@ -1,10 +1,10 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import type { TermsBlock, TermsDocument } from '../content/termsDocument.types';
-import { TermsInlineText } from './TermsInlineText';
+import type { LegalBlock, LegalDocument } from '../content/legalDocument.types';
+import { LegalInlineText } from './LegalInlineText';
 
 type Props = {
-  readonly document: TermsDocument;
+  readonly document: LegalDocument;
 };
 
 const headingSx = {
@@ -13,7 +13,7 @@ const headingSx = {
   mb: 1.5,
 } as const;
 
-const renderBlock = (block: TermsBlock, index: number) => {
+const renderBlock = (block: LegalBlock, index: number, document: LegalDocument) => {
   if (block.type === 'heading1') {
     return (
       <Typography key={block.id} id={block.id} component="h2" variant="h5" sx={headingSx}>
@@ -39,15 +39,16 @@ const renderBlock = (block: TermsBlock, index: number) => {
       >
         {block.items.map((item, itemIndex) => (
           <Typography key={itemIndex} component="li" variant="body1" sx={{ lineHeight: 1.7 }}>
-            <TermsInlineText runs={item.runs} />
+            <LegalInlineText runs={item.runs} />
           </Typography>
         ))}
       </Box>
     );
   }
 
-  const isBrand = block.align === 'center' && block.runs[0]?.text === 'ANKOR ATHLETICS';
-  const isTitle = block.align === 'center' && block.runs[0]?.text === 'Terms of Service';
+  const firstText = block.runs[0]?.text ?? '';
+  const isBrand = block.align === 'center' && firstText === document.brand;
+  const isTitle = block.align === 'center' && firstText === document.title;
 
   if (isBrand) {
     return (
@@ -58,7 +59,7 @@ const renderBlock = (block: TermsBlock, index: number) => {
         align="center"
         sx={{ letterSpacing: 2, color: 'primary.main', fontWeight: 700 }}
       >
-        <TermsInlineText runs={block.runs} />
+        <LegalInlineText runs={block.runs} />
       </Typography>
     );
   }
@@ -66,13 +67,10 @@ const renderBlock = (block: TermsBlock, index: number) => {
   if (isTitle) {
     return (
       <Typography key={`p-${index}`} component="h1" variant="h3" align="center" sx={{ fontWeight: 700, mb: 1 }}>
-        <TermsInlineText runs={block.runs} />
+        <LegalInlineText runs={block.runs} />
       </Typography>
     );
   }
-
-  const color =
-    block.tone === 'draft' ? 'error.main' : block.tone === 'muted' ? 'text.secondary' : 'text.primary';
 
   return (
     <Typography
@@ -82,15 +80,16 @@ const renderBlock = (block: TermsBlock, index: number) => {
       sx={{
         mb: 1.5,
         lineHeight: 1.7,
-        color,
-        fontWeight: block.tone === 'draft' ? 700 : 400,
+        color: block.tone === 'muted' ? 'text.secondary' : 'text.primary',
       }}
     >
-      <TermsInlineText runs={block.runs} />
+      <LegalInlineText runs={block.runs} />
     </Typography>
   );
 };
 
-export const TermsDocumentView = ({ document }: Props) => {
-  return <Box component="article">{document.blocks.map((block, index) => renderBlock(block, index))}</Box>;
+export const LegalDocumentView = ({ document }: Props) => {
+  return (
+    <Box component="article">{document.blocks.map((block, index) => renderBlock(block, index, document))}</Box>
+  );
 };

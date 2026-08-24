@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react';
 import Link from '@mui/material/Link';
-import { TERMS_PATH } from '../constants';
+import { PRIVACY_PATH, TERMS_PATH } from '../constants';
 
 export const TermsAcceptanceLabel = () => {
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -20,7 +20,18 @@ export const TermsAcceptanceLabel = () => {
       >
         Terms of Service
       </Link>{' '}
-      and Privacy Policy.
+      and{' '}
+      <Link
+        href={PRIVACY_PATH}
+        target="_blank"
+        rel="noopener noreferrer"
+        underline="hover"
+        onClick={handleClick}
+        onMouseDown={handleClick}
+      >
+        Privacy Policy
+      </Link>
+      .
     </>
   );
 };

@@ -3,7 +3,7 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from '../providers/AuthProvider';
 import { isAnyAdmin, isCoachOrAnyAdmin, useRole } from '../../shared/auth/roles';
-import { TERMS_PATH } from '../../features/legal/constants';
+import { PRIVACY_PATH, TERMS_PATH } from '../../features/legal/constants';
 
 // Centralize paths here (kept local to this file)
 export const PATHS = {
@@ -12,6 +12,7 @@ export const PATHS = {
   orgSignUp: '/org-signup',
   activate: '/activate',
   terms: TERMS_PATH,
+  privacy: PRIVACY_PATH,
 } as const;
 
 function RequireAuth({ children }: { children: JSX.Element }) {
@@ -64,6 +65,7 @@ const OrgSignUp = lazy(() => import('../../features/auth/pages/OrgSignUp'));
 const ResetPasswordPage = lazy(() => import('../../features/auth/pages/ResetPasswordPage'));
 const ActivateParentPage = lazy(() => import('../../features/auth/pages/ActivateParentPage'));
 const TermsOfServicePage = lazy(() => import('../../features/legal/pages/TermsOfServicePage'));
+const PrivacyPolicyPage = lazy(() => import('../../features/legal/pages/PrivacyPolicyPage'));
 
 // App shell + feature pages
 const HomeLayout = lazy(() => import('../../features/home/pages/HomePage'));
@@ -164,6 +166,7 @@ export default function AppRoutes() {
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path={PATHS.activate} element={<ActivateParentPage />} />
         <Route path={PATHS.terms} element={<TermsOfServicePage />} />
+        <Route path={PATHS.privacy} element={<PrivacyPolicyPage />} />
 
         {/* App shell with side nav & app bar */}
         <Route

@@ -1,7 +1,6 @@
-import type { TermsDocument } from './termsDocument.types';
+import type { LegalDocument } from './legalDocument.types';
 
-/** Generated from Ankor_Athletics_Terms_of_Service_Draft.1.htm via scripts/convert-terms-html.mjs */
-export const termsDocument = {
+export const termsOfServiceContent = {
   "title": "Terms of Service",
   "brand": "ANKOR ATHLETICS",
   "company": "Ankor Lacrosse LLC",
@@ -56,17 +55,6 @@ export const termsDocument = {
       ],
       "align": "center",
       "tone": "muted"
-    },
-    {
-      "type": "paragraph",
-      "runs": [
-        {
-          "text": "CONFIDENTIAL DRAFT - COMPLETE ALL BRACKETED ITEMS BEFORE USE",
-          "bold": true
-        }
-      ],
-      "align": "center",
-      "tone": "draft"
     },
     {
       "type": "heading1",
@@ -982,7 +970,14 @@ export const termsDocument = {
         {
           "runs": [
             {
-              "text": "exercise additional uses expressly disclosed in the Privacy Policy or separately consented to."
+              "text": "exercise additional uses expressly disclosed in the "
+            },
+            {
+              "text": "Privacy Policy",
+              "href": "/privacy"
+            },
+            {
+              "text": " or separately consented to."
             }
           ]
         }
@@ -1023,7 +1018,14 @@ export const termsDocument = {
       "type": "paragraph",
       "runs": [
         {
-          "text": "Ankor may collect, access, use, organize, combine, analyze, infer from, and disclose Athlete Data and User Content to provide and administer the Services, personalize experiences, connect authorized participants, deliver evaluations and training tools, provide support, process transactions, secure the Services, enforce agreements, and comply with law, as described in the Privacy Policy."
+          "text": "Ankor may collect, access, use, organize, combine, analyze, infer from, and disclose Athlete Data and User Content to provide and administer the Services, personalize experiences, connect authorized participants, deliver evaluations and training tools, provide support, process transactions, secure the Services, enforce agreements, and comply with law, as described in the "
+        },
+        {
+          "text": "Privacy Policy",
+          "href": "/privacy"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -1036,7 +1038,14 @@ export const termsDocument = {
       "type": "paragraph",
       "runs": [
         {
-          "text": "Subject to applicable law, the Privacy Policy, contractual restrictions, and any required consent, Ankor may use Athlete Data and User Content, including identifiable data, video, evaluations, coach feedback, measurements, and performance information, to:"
+          "text": "Subject to applicable law, the "
+        },
+        {
+          "text": "Privacy Policy",
+          "href": "/privacy"
+        },
+        {
+          "text": ", contractual restrictions, and any required consent, Ankor may use Athlete Data and User Content, including identifiable data, video, evaluations, coach feedback, measurements, and performance information, to:"
         }
       ]
     },
@@ -1140,7 +1149,14 @@ export const termsDocument = {
       "type": "paragraph",
       "runs": [
         {
-          "text": "Ankor will provide notices and choices required by applicable privacy law. Certain disclosures may be considered a \"sale,\" \"sharing,\" or targeted advertising under some laws even when no money changes hands. Rights to opt out, limit use, withdraw consent, or request access, correction, or deletion are described in the Privacy Policy at [PRIVACY POLICY URL]."
+          "text": "Ankor will provide notices and choices required by applicable privacy law. Certain disclosures may be considered a \"sale,\" \"sharing,\" or targeted advertising under some laws even when no money changes hands. Rights to opt out, limit use, withdraw consent, or request access, correction, or deletion are described in the "
+        },
+        {
+          "text": "Privacy Policy",
+          "href": "/privacy"
+        },
+        {
+          "text": "."
         }
       ]
     },
@@ -1174,7 +1190,21 @@ export const termsDocument = {
       "type": "paragraph",
       "runs": [
         {
-          "text": "Ankor's Privacy Policy, available at [PRIVACY POLICY URL], explains how Ankor collects, uses, discloses, retains, and protects personal information and is incorporated into these Terms by reference to the extent permitted by law. If a conflict exists concerning personal-information practices, the Privacy Policy and any legally required child, school, health-data, biometric, or state-specific notice controls for that subject."
+          "text": "Ankor's "
+        },
+        {
+          "text": "Privacy Policy",
+          "href": "/privacy"
+        },
+        {
+          "text": " explains how Ankor collects, uses, discloses, retains, and protects personal information and is incorporated into these Terms by reference to the extent permitted by law. If a conflict exists concerning personal-information practices, the "
+        },
+        {
+          "text": "Privacy Policy",
+          "href": "/privacy"
+        },
+        {
+          "text": " and any legally required child, school, health-data, biometric, or state-specific notice controls for that subject."
         }
       ]
     },
@@ -1266,7 +1296,14 @@ export const termsDocument = {
       "type": "paragraph",
       "runs": [
         {
-          "text": "The Services may interoperate with third-party products, payment processors, identity providers, video hosts, analytics tools, communications services, cloud providers, calendars, websites, or integrations. Third-party services are governed by their own terms and privacy practices. Ankor does not control and is not responsible for them. Enabling an integration authorizes Ankor to exchange information with it as described at the time and in the Privacy Policy. You are responsible for verifying that the integration and disclosure are authorized."
+          "text": "The Services may interoperate with third-party products, payment processors, identity providers, video hosts, analytics tools, communications services, cloud providers, calendars, websites, or integrations. Third-party services are governed by their own terms and privacy practices. Ankor does not control and is not responsible for them. Enabling an integration authorizes Ankor to exchange information with it as described at the time and in the "
+        },
+        {
+          "text": "Privacy Policy",
+          "href": "/privacy"
+        },
+        {
+          "text": ". You are responsible for verifying that the integration and disclosure are authorized."
         }
       ]
     },
@@ -1462,7 +1499,14 @@ export const termsDocument = {
       "type": "paragraph",
       "runs": [
         {
-          "text": "Ankor may provide a reasonable transition period but is not obligated to preserve indefinite access. Deletion requests and privacy rights are governed by the Privacy Policy and applicable law."
+          "text": "Ankor may provide a reasonable transition period but is not obligated to preserve indefinite access. Deletion requests and privacy rights are governed by the "
+        },
+        {
+          "text": "Privacy Policy",
+          "href": "/privacy"
+        },
+        {
+          "text": " and applicable law."
         }
       ]
     },
@@ -2006,7 +2050,14 @@ export const termsDocument = {
       "type": "paragraph",
       "runs": [
         {
-          "text": "These Terms, the Privacy Policy, applicable consent forms, order forms, and expressly incorporated policies constitute the entire agreement regarding the Services. A signed order form or data-processing agreement controls only to the extent it expressly conflicts with these Terms. Purchase-order boilerplate does not apply."
+          "text": "These Terms, the "
+        },
+        {
+          "text": "Privacy Policy",
+          "href": "/privacy"
+        },
+        {
+          "text": ", applicable consent forms, order forms, and expressly incorporated policies constitute the entire agreement regarding the Services. A signed order form or data-processing agreement controls only to the extent it expressly conflicts with these Terms. Purchase-order boilerplate does not apply."
         }
       ]
     },
@@ -2198,4 +2249,4 @@ export const termsDocument = {
       ]
     }
   ]
-} satisfies TermsDocument;
+} satisfies LegalDocument;
