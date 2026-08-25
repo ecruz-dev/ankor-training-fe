@@ -1,16 +1,76 @@
-# React + Vite
+# Ankor
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Monorepo: Vite frontend (`apps/fe`) and Supabase / Edge Functions (`apps/be`).
 
-Currently, two official plugins are available:
+## 1. Fresh clone
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Requires **Node 24**, **pnpm 11** (`packageManager` in root `package.json`), and **Docker** (local Supabase).
 
-## React Compiler
+```bash
+corepack enable
+pnpm install
+pnpm config:render-local
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+That writes `apps/fe/.env.local` and `apps/be/supabase/.env`. Do not copy `.env.example` or edit generated `.env` files by hand.
 
-## Expanding the ESLint configuration
+### AI agents
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Cursor is already wired: `AGENTS.md`, `.cursor/skills/`, and `.cursor/rules/`.
+
+If you use Copilot, Claude Code, or another agent, point it at those same files (plus this README). It must be able to read the skills, rules, and `AGENTS.md` — not only `README.md`. Do not keep a weaker second copy of the config rules.
+
+## 2. Local stack
+
+Docker must be running. From the repo root, in three terminals:
+
+```bash
+pnpm supabase start
+```
+
+```bash
+pnpm dev:functions
+```
+
+```bash
+pnpm dev:fe
+```
+
+| What         | URL                    |
+| ------------ | ---------------------- |
+| App          | http://127.0.0.1:5173  |
+| Supabase API | http://127.0.0.1:54321 |
+| Studio       | http://127.0.0.1:54323 |
+| Mailpit      | http://127.0.0.1:54324 |
+
+Use `127.0.0.1`, not `localhost` (IPv6 mismatches on Windows). Optional DB reset: `pnpm supabase db reset` (destructive; applies migrations and seed).
+
+If `pnpm supabase start` fails with a **collation version mismatch** (often after a Docker/Postgres image bump, and you see `Starting database from backup...`), drop the stale local volume and start clean:
+
+```bash
+pnpm supabase stop --no-backup
+pnpm supabase start
+```
+
+That wipes local DB data. Re-apply seed with `pnpm supabase db reset` if you need it. Then `pnpm dev:functions`.
+
+## 3. Update config
+
+Source of truth is `scripts/config/`, not generated `.env` files.
+
+1. Change `scripts/config/config.local.json`, `config.stand.json`, or `config.prod.json`.
+2. Stand/prod secrets: copy `config.<profile>.secrets.example.json` to gitignored `config.<profile>.secrets.json` and fill values.
+3. New env keys: add `{{dotted.path}}` in a `*.template` (and a `renderConfig(...)` call if it is a new output file).
+4. Generate:
+
+```bash
+pnpm config:render-local
+pnpm config:render-stand
+pnpm config:render-prod
+```
+
+| Profile | Command                    | Writes                                                               |
+| ------- | -------------------------- | -------------------------------------------------------------------- |
+| local   | `pnpm config:render-local` | `apps/fe/.env.local`, `apps/be/supabase/.env`                        |
+| stand   | `pnpm config:render-stand` | `apps/fe/.env.staging` (+ BE secrets file if secrets JSON exists)    |
+| prod    | `pnpm config:render-prod`  | `apps/fe/.env.production` (+ BE secrets file if secrets JSON exists) |

@@ -1,0 +1,15 @@
+---
+description: Generated env files are outputs of scripts/config — edit JSON and templates instead.
+globs: "**/.env,**/.env.*,**/apps/be/supabase/.env*"
+alwaysApply: false
+---
+
+# Generated env files
+
+These files are **rendered** from `scripts/config/`. Do not change values here.
+
+1. Edit `scripts/config/config.<profile>.json` (and `config.<profile>.secrets.json` for secrets).
+2. Edit `scripts/config/*.template` only if a new env key is needed.
+3. Run `pnpm config:render-local`, `pnpm config:render-stand`, or `pnpm config:render-prod`.
+
+Read the **config-render** skill. Runtime apps still *read* these env files; they are not the source of truth.

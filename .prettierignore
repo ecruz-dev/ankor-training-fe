@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+
+# Lockfiles
+pnpm-lock.yaml
+package-lock.json
+**/deno.lock
+
+# Generated / caches
+**/.temp/
+
+# SQL dumps and migrations
+**/*.sql
+**/supabase/migrations/
+
+# Husky internals
+.husky/_
+
+# Config templates ({{placeholders}} must stay intact)
+scripts/config/**/*.template*

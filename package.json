@@ -1,51 +1,36 @@
 {
-  "name": "ankor-training-fe",
+  "name": "ankor",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
+  "packageManager": "pnpm@11.12.0",
   "engines": {
-    "node": "22.x"
+    "node": "24.x"
   },
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
-    "build:staging": "vite build --mode staging",
-    "lint": "eslint .",
-    "preview": "vite preview",
-    "test:skill-drill-map": "node scripts/test-skill-drill-map.mjs"
-  },
-  "dependencies": {
-    "@dnd-kit/core": "^6.3.1",
-    "@dnd-kit/sortable": "^10.0.0",
-    "@dnd-kit/utilities": "^3.2.2",
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@fontsource/roboto": "^5.2.8",
-    "@mui/icons-material": "^7.3.4",
-    "@mui/material": "^7.3.4",
-    "@mui/styled-engine-sc": "^7.3.3",
-    "@mui/x-data-grid": "^8.16.0",
-    "@mui/x-data-grid-pro": "^8.16.0",
-    "@mui/x-date-pickers": "^8.16.0",
-    "@mui/x-date-pickers-pro": "^8.16.0",
-    "@supabase/supabase-js": "^2.77.0",
-    "dayjs": "^1.11.18",
-    "react": "^19.1.1",
-    "react-dom": "^19.1.1",
-    "react-router-dom": "^7.9.5",
-    "styled-components": "^6.1.19"
+    "prepare": "husky",
+    "config:test": "node --test scripts/config/renderConfig.test.ts",
+    "config:render-local": "node scripts/config/renderLocal.ts",
+    "config:render-stand": "node scripts/config/renderStand.ts",
+    "config:render-prod": "node scripts/config/renderProd.ts",
+    "dev:fe": "pnpm --dir apps/fe dev",
+    "dev:functions": "pnpm --dir apps/be functions:serve",
+    "build:fe": "pnpm --dir apps/fe build",
+    "lint:fe": "pnpm --dir apps/fe lint",
+    "typecheck:fe": "pnpm --dir apps/fe typecheck",
+    "type-coverage:fe": "pnpm --dir apps/fe type-coverage",
+    "typecheck:be": "pnpm --dir apps/be typecheck",
+    "lint:be": "pnpm --dir apps/be lint",
+    "type-coverage:be": "pnpm --dir apps/be type-coverage",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "supabase": "pnpm --dir apps/be exec supabase"
   },
   "devDependencies": {
-    "@eslint/js": "^9.36.0",
-    "@types/react": "^19.1.16",
-    "@types/react-dom": "^19.1.9",
-    "@vitejs/plugin-react": "^5.0.4",
-    "eslint": "^9.36.0",
-    "eslint-plugin-react-hooks": "^5.2.0",
-    "eslint-plugin-react-refresh": "^0.4.22",
-    "globals": "^16.4.0",
-    "prettier": "^3.9.6",
-    "vite": "^7.1.7",
-    "wrangler": "^4.65.0"
+    "husky": "9.1.7",
+    "lint-staged": "16.4.0",
+    "prettier": "3.9.6"
+  },
+  "lint-staged": {
+    "*.{js,jsx,cjs,mjs,ts,tsx,json,jsonc,css,md,html,yml,yaml}": "prettier --write"
   }
 }

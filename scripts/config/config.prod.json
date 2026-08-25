@@ -1,0 +1,34 @@
+{
+  "fe": {
+    "origin": "https://d3m610der8nm7j.cloudfront.net",
+    "s3Bucket": "ankor-training-frontend-720936372175-prod",
+    "s3Region": "us-east-1",
+    "cloudfrontDomain": "d3m610der8nm7j.cloudfront.net"
+  },
+  "supabase": {
+    "url": "https://uxktwhflcaknyqvjzgdi.supabase.co",
+    "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV4a3R3aGZsY2Frbnlxdmp6Z2RpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5ODg2MDksImV4cCI6MjA5MzU2NDYwOX0.TeKvVxXUqNsR2hlaHPuWCrVQ49WeU3_0xB0Jk7T7woI",
+    "projectRef": "uxktwhflcaknyqvjzgdi"
+  },
+  "api": {
+    "origin": "{{supabase.url}}"
+  },
+  "storage": {
+    "drillsBucket": "drill-media",
+    "skillsBucket": "skills-media"
+  },
+  "email": {
+    "transport": "resend"
+  },
+  "invite": {
+    "redirectUrl": "{{fe.origin}}"
+  },
+  "debug": {
+    "orgId": "7498990d-aa4c-401d-92a7-67152514858a",
+    "sportId": "e252ebdf-a9f5-4f99-8e08-48d7afbabd9c",
+    "createdBy": "dde38b4d-64ad-49bd-b297-bd8f6e50b9c0"
+  },
+  "voiceAgent": {
+    "url": "https://ankor-voice-agent-867567549699.us-central1.run.app"
+  }
+}

@@ -1,0 +1,9 @@
+packages:
+  - 'apps/fe'
+  - 'apps/be'
+allowBuilds:
+  '@mui/x-telemetry': true
+  deno: true
+  esbuild: true
+  supabase: true
+  workerd: true

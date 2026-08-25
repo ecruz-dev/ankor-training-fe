@@ -1,0 +1,17 @@
+---
+description: scripts/config JSON and templates are the env source of truth; re-render after edits.
+globs: scripts/config/**/*.json,scripts/config/**/*.template*
+alwaysApply: false
+---
+
+# Config JSON and templates
+
+This folder is the **source of truth** for local / stand / prod env.
+
+- Change values in `config.local.json`, `config.stand.json`, or `config.prod.json`.
+- Secrets for stand/prod: gitignored `config.<profile>.secrets.json` (copy the `.example` file).
+- New env keys: add a `{{dotted.path}}` in a `*.template`, then a `renderConfig(...)` call if it is a new output file.
+- After edits, run `pnpm config:render-local`, `pnpm config:render-stand`, or `pnpm config:render-prod`.
+- Do not patch `apps/fe/.env*` or `apps/be/supabase/.env*` instead of this folder.
+
+Read the **config-render** skill.

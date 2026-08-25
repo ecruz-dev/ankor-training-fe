@@ -1,0 +1,24 @@
+{
+  "name": "ankor-training-be",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "deno check --config supabase/functions/deno.json supabase/functions/api/index.ts",
+    "lint": "deno lint --config supabase/functions/deno.json supabase/functions",
+    "type-coverage": "node scripts/type-coverage.mjs",
+    "functions:serve": "supabase functions serve api --no-verify-jwt --env-file supabase/.env"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.76.1",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "deno": "2.9.5",
+    "prettier": "3.9.6",
+    "supabase": "^2.54.10"
+  },
+  "typeCoverage": {
+    "maxErrors": 30
+  }
+}

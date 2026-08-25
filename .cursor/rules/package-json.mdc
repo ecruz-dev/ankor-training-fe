@@ -1,0 +1,13 @@
+---
+description: Pin exact versions in package.json dependencies and devDependencies
+globs: **/package.json
+alwaysApply: false
+---
+
+# package.json versions
+
+- `dependencies` and `devDependencies`: exact versions only (`"5.4.0"`, never `^` or `~`).
+- Internal workspace packages: `"workspace:*"` is fine.
+- `peerDependencies`: ranges are OK — they describe compatibility with the consumer, not an installed version. Pin a matching `devDependency` when the package needs a local version for typechecking.
+- If the repo has a root `.npmrc` with `save-prefix=`, `pnpm add` writes exact versions automatically.
+- Do not mass-rewrite existing caret/tilde ranges unless the task is that migration. Pin versions you add or bump.

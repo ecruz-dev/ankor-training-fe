@@ -1,0 +1,47 @@
+---
+description: React component and hook export style — const arrow functions
+globs: "**/*.tsx,**/use*.ts"
+alwaysApply: false
+---
+
+# React components and hooks
+
+When writing **new** React components or hooks, use a named `const` arrow export. Components take an explicit `ReactElement` return type.
+
+```tsx
+import type { ReactElement } from 'react';
+
+type LoadingSpinnerProps = {
+  readonly className?: string;
+};
+
+export const LoadingSpinner = ({ className }: LoadingSpinnerProps): ReactElement => (
+  <CircularProgress className={className} />
+);
+```
+
+```ts
+export const useHookName = (arg: string): HookResult => {
+  // ...
+};
+```
+
+## Do
+
+- `export const ComponentName = (props): ReactElement => { ... }`
+- `export const useHookName = (…): HookResult => { ... }`
+- `import type { ReactElement } from 'react'` (type-only import) for components
+- Colocate a flat `type` alias for props (with `readonly` fields where appropriate)
+- Match the project's TypeScript conventions
+
+## Avoid
+
+- `export function ComponentName(...) { ... }` or `export function useHookName(...) { ... }` for **new** files
+- Omitting the explicit `: ReactElement` return type on new exported components
+- `React.FC` / `FC` — props and return type are spelled out directly
+
+## Exceptions (do not refactor unless asked)
+
+- **Existing `export default function`** — pages, components, and hooks already in that shape. Leave them when editing nearby logic.
+- **Entry points** — `main.jsx`, `App.jsx`, route modules, or other files that intentionally use `export default`
+- **`forwardRef` / compound APIs** — use whatever shape the wrapper requires; still add `: ReactElement` when the outer export is a plain new component

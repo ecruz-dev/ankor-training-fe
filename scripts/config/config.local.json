@@ -1,0 +1,36 @@
+{
+  "fe": {
+    "host": "127.0.0.1",
+    "port": 5173,
+    "origin": "http://{{fe.host}}:{{fe.port}}"
+  },
+  "supabase": {
+    "url": "http://127.0.0.1:54321",
+    "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6ImFub24iLCJleHAiOjE5ODM4MTI5OTZ9.CRXP1A7WOeoJeXxjNni43kdQwgnWNReilDMblYTn_I0",
+    "serviceRoleKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1kZW1vIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImV4cCI6MTk4MzgxMjk5Nn0.EGIM96RAZx35lJzdJsyH-qQwv8Hdp7fsn3W0YpN81IU",
+    "projectRef": "ankor-training-be"
+  },
+  "api": {
+    "origin": "{{supabase.url}}"
+  },
+  "storage": {
+    "drillsBucket": "drill-media",
+    "skillsBucket": "skills-media"
+  },
+  "email": {
+    "from": "ANKOR <noreply@localhost>",
+    "smtpHost": "127.0.0.1",
+    "smtpPort": 54325
+  },
+  "invite": {
+    "redirectUrl": "{{fe.origin}}"
+  },
+  "debug": {
+    "orgId": "7498990d-aa4c-401d-92a7-67152514858a",
+    "sportId": "e252ebdf-a9f5-4f99-8e08-48d7afbabd9c",
+    "createdBy": "dde38b4d-64ad-49bd-b297-bd8f6e50b9c0"
+  },
+  "voiceAgent": {
+    "url": "https://ankor-voice-agent-867567549699.us-central1.run.app"
+  }
+}
