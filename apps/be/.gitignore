@@ -25,4 +25,5 @@ dist-ssr
 .env
 /drills
 /supabase/migrations/legacy
+/supabase/seeds/local
 /supabase-migration/temp
