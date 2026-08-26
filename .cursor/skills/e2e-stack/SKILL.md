@@ -23,6 +23,12 @@ That **resets the local Supabase database** onto `apps/be/supabase/seeds/e2e.sql
 
 If the stack is already up from `pnpm e2e:stack` or `pnpm e2e`, reuse it. Do not start a second Vite/functions pair on the same ports.
 
+Tear down Vite/`dev:functions` Node processes and Supabase Docker:
+
+```bash
+pnpm e2e:stop
+```
+
 ## URLs and login
 
 Use `127.0.0.1`, never `localhost`.

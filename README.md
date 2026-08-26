@@ -90,6 +90,12 @@ Leave the same stack running for Playwright MCP / agent sessions:
 pnpm e2e:stack
 ```
 
+Tear it down (Vite / functions Node processes + Supabase Docker):
+
+```bash
+pnpm e2e:stop
+```
+
 Then open `http://127.0.0.1:5173` (never `localhost`). Owner login: `admin@e2e.local` / `e2e-password-1!`.
 
 | Script           | What it does                                               |
@@ -97,6 +103,7 @@ Then open `http://127.0.0.1:5173` (never `localhost`). Owner login: `admin@e2e.l
 | `pnpm e2e`       | Reset DB, start functions + Vite if needed, run Playwright |
 | `pnpm e2e:ui`    | Same, headed Playwright UI                                 |
 | `pnpm e2e:stack` | Reset DB and keep functions + Vite running                 |
+| `pnpm e2e:stop`  | Stop Vite/functions processes and Supabase local           |
 | `pnpm e2e:reset` | Reset DB onto the e2e seed only                            |
 
 Skip the reset with `E2E_SKIP_RESET=1` when iterating on a spec against an already-seeded DB. Daily local seed is unchanged: `pnpm supabase db reset` still uses `config.toml`.
