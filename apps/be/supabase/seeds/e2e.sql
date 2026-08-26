@@ -1,5 +1,5 @@
 -- Tracked seed for Playwright and agent sessions.
--- Credentials must match e2e/e2eOwner.ts and e2e/e2eCoach.ts. Password is e2e-password-1!
+-- Credentials must match e2e/fixtures/e2eOwner.ts and e2e/fixtures/e2eCoach.ts. Password is e2e-password-1!
 -- Applied only via `pnpm e2e:reset` / Playwright global setup (`--sql-paths`), not daily local dumps.
 --
 -- Thin happy-path club: owner, coach, one team, one athlete, a small lacrosse library.

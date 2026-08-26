@@ -33,12 +33,12 @@ Use `127.0.0.1`, never `localhost`.
 | Sign-in      | http://127.0.0.1:5173/sign-in |
 | Supabase API | http://127.0.0.1:54321        |
 
-Owner account (from `e2e/e2eOwner.ts`):
+Owner account (from `e2e/fixtures/e2eOwner.ts`):
 
 - email: `admin@e2e.local`
 - password: `e2e-password-1!`
 
-Coach account (from `e2e/e2eCoach.ts`, seeded in `e2e.sql`):
+Coach account (from `e2e/fixtures/e2eCoach.ts`, seeded in `e2e.sql`):
 
 - email: `coach@e2e.local`
 - password: `e2e-password-1!`

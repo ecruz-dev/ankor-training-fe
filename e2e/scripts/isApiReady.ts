@@ -1,4 +1,4 @@
-import { e2eOrigins } from '../e2eOrigins.ts';
+import { e2eOrigins } from '../fixtures/e2eOrigins.ts';
 
 const isGatewayDown = (status: number): boolean => status === 502 || status === 503 || status === 504;
 

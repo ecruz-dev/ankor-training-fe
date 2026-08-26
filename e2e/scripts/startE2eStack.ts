@@ -1,4 +1,4 @@
-import { e2eOrigins } from '../e2eOrigins.ts';
+import { e2eOrigins } from '../fixtures/e2eOrigins.ts';
 import { isExecutedAsMain } from './isExecutedAsMain.ts';
 import { resetE2eDatabase } from './resetE2eDatabase.ts';
 import { serveApp } from './serveApp.ts';

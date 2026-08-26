@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { e2eOrigins } from './e2eOrigins.ts';
+import { e2eOrigins } from './fixtures/e2eOrigins.ts';
 import { isApiReady } from './scripts/isApiReady.ts';
 import { isAppReady } from './scripts/isAppReady.ts';
 import { e2ePaths } from './scripts/e2ePaths.ts';
