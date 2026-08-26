@@ -6,11 +6,11 @@ Read a skill when the task matches it — not before every change.
 | --------------------------------------------------------------------------------------------- | ---------------------------------------------- |
 | Adding a type, helper, hook, module, or package; or a second way to do something that exists  | **reuse-existing**                             |
 | Writing or reviewing `.ts` / `.tsx`                                                           | **typescript-style** (mandatory, not optional) |
-| React/TSX, hooks, pages, or backend services/controllers that are growing or being split      | **module-conventions** as well                 |
+| Growing or splitting `.ts` / `.tsx` modules (React, backend, e2e, packages)                   | **module-conventions** as well                 |
 | Env vars, Vite/Supabase secrets, `.env` files, or `scripts/config/`                           | **config-render**                              |
 | Playwright, e2e tests, Playwright MCP, or driving the local app in a browser                  | **e2e-stack**                                  |
 
-File-scoped rules in `.cursor/rules/` attach by glob (`package-json.mdc`, `react-components.mdc`, `generated-env.mdc`, `config-json.mdc`). `package-json.mdc`, `react-components.mdc`, and **reuse-existing** are repo-agnostic.
+File-scoped rules in `.cursor/rules/` attach by glob (`package-json.mdc`, `react-components.mdc`, `generated-env.mdc`, `config-json.mdc`). `package-json.mdc`, `react-components.mdc`, **reuse-existing**, and **module-conventions** are repo-agnostic.
 
 ## Hard rules
 

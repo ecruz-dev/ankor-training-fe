@@ -1,10 +1,10 @@
 ---
 name: module-conventions
 description: >-
-  File sizing, extraction, and placement for React components, hooks, pages,
-  and backend services/controllers. Use when writing, refactoring, or reviewing
-  .tsx/.ts modules, splitting a large file, adding a form or list UI, or
-  growing a Deno service/controller.
+  File sizing, extraction, and placement for TypeScript modules — React,
+  backend services/controllers, e2e, and other packages. Use when writing,
+  refactoring, or reviewing .tsx/.ts modules, splitting a large file, adding
+  a form or list UI, or growing a service, controller, or script.
 ---
 
 # Skill: Module conventions
@@ -12,8 +12,6 @@ description: >-
 Structure, sizing, and placement. TypeScript syntax is **typescript-style**.
 Reuse vs a parallel concept is **reuse-existing**. Component export shape is
 the `react-components` rule.
-
-Applies to frontend (`apps/fe`) and backend (`apps/be` Edge Function modules).
 
 ## Sizing
 
