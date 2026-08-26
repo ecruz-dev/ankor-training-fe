@@ -480,5 +480,27 @@ VALUES (
   '0e2e0a00-0001-4000-8000-000000000090',
   '0e2e0a00-0001-4000-8000-000000000070',
   '0e2e0a00-0001-4000-8000-000000000030',
-  4
+  2
+);
+
+-- Dummy skill video so evaluation report detail can exercise open/close player (non-playable URL).
+INSERT INTO public.skill_media (
+  id,
+  skill_id,
+  media_type,
+  title,
+  url,
+  storage_path,
+  thumbnail_url,
+  sort_order
+)
+VALUES (
+  '0e2e0a00-0001-4000-8000-000000000093',
+  '0e2e0a00-0001-4000-8000-000000000030',
+  'video',
+  'E2E Shot Speed Video',
+  'https://example.com/e2e-shot-speed.mp4',
+  null,
+  null,
+  1
 );
