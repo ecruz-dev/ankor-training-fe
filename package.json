@@ -21,11 +21,20 @@
     "typecheck:be": "pnpm --dir apps/be typecheck",
     "lint:be": "pnpm --dir apps/be lint",
     "type-coverage:be": "pnpm --dir apps/be type-coverage",
+    "typecheck:e2e": "tsc --noEmit -p e2e/tsconfig.json",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "supabase": "pnpm --dir apps/be exec supabase"
+    "supabase": "pnpm --dir apps/be exec supabase",
+    "e2e": "playwright test --config e2e/playwright.config.ts",
+    "e2e:ui": "playwright test --config e2e/playwright.config.ts --ui",
+    "e2e:stack": "node e2e/scripts/startE2eStack.ts",
+    "e2e:reset": "node e2e/scripts/resetE2eDatabase.ts",
+    "e2e:install": "playwright install chromium"
   },
   "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@types/node": "24.13.3",
+    "typescript": "6.0.3",
     "husky": "9.1.7",
     "lint-staged": "16.4.0",
     "prettier": "3.9.6"

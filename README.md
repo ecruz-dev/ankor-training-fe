@@ -74,3 +74,29 @@ pnpm config:render-prod
 | local   | `pnpm config:render-local` | `apps/fe/.env.local`, `apps/be/supabase/.env`                        |
 | stand   | `pnpm config:render-stand` | `apps/fe/.env.staging` (+ BE secrets file if secrets JSON exists)    |
 | prod    | `pnpm config:render-prod`  | `apps/fe/.env.production` (+ BE secrets file if secrets JSON exists) |
+
+## 4. End-to-end tests and agent browser
+
+Requires Docker (same as local stack). This **resets the local database** onto a small tracked seed (`apps/be/supabase/seeds/e2e.sql`), not the gitignored dump used for daily development.
+
+```bash
+pnpm e2e:install
+pnpm e2e
+```
+
+Leave the same stack running for Playwright MCP / agent sessions:
+
+```bash
+pnpm e2e:stack
+```
+
+Then open `http://127.0.0.1:5173` (never `localhost`). Owner login: `admin@e2e.local` / `e2e-password-1!`.
+
+| Script           | What it does                                               |
+| ---------------- | ---------------------------------------------------------- |
+| `pnpm e2e`       | Reset DB, start functions + Vite if needed, run Playwright |
+| `pnpm e2e:ui`    | Same, headed Playwright UI                                 |
+| `pnpm e2e:stack` | Reset DB and keep functions + Vite running                 |
+| `pnpm e2e:reset` | Reset DB onto the e2e seed only                            |
+
+Skip the reset with `E2E_SKIP_RESET=1` when iterating on a spec against an already-seeded DB. Daily local seed is unchanged: `pnpm supabase db reset` still uses `config.toml`.
