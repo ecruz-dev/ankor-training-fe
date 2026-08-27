@@ -48,9 +48,7 @@ test.describe('Evaluation report detail', () => {
       await expect(page.getByRole('heading', { name: 'Evaluation Detail' })).toBeVisible({
         timeout: 15_000,
       });
-      await expect(
-        page.getByRole('heading', { name: e2eEvaluationReport.scorecardName }),
-      ).toBeVisible();
+      await expect(page.getByRole('heading', { name: e2eEvaluationReport.scorecardName })).toBeVisible();
     });
 
     test('Skills tab shows focus area and skill video; player opens and closes', async ({ page }) => {
@@ -83,6 +81,35 @@ test.describe('Evaluation report detail', () => {
       await expect(page.getByText(e2eEvaluationReport.categoryName)).toBeVisible();
       await expect(page.getByText(e2eEvaluationReport.skillName)).toBeVisible();
       await expect(page.getByText(e2eEvaluationReport.ratingLabel)).toBeVisible();
+    });
+
+    test('Workouts tab shows seeded drill video; player opens and closes', async ({ page }) => {
+      await openCoachEvaluationReportFromList(page);
+      await page.getByRole('tab', { name: 'Workouts' }).click();
+
+      const drillNamePattern = e2eEvaluationReport.drillNames
+        .map((name) => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+        .join('|');
+      const drillCards = page.getByRole('button', { name: new RegExp(drillNamePattern) });
+      await expect(drillCards).toHaveCount(5, { timeout: 15_000 });
+      await expect(page.getByRole('button', { name: e2eEvaluationReport.drillName })).toBeVisible();
+      await expect(page.getByRole('button', { name: e2eEvaluationReport.drillName })).toContainText(
+        e2eEvaluationReport.durationLabel,
+      );
+      await expect(page.getByRole('button', { name: e2eEvaluationReport.excludedDrillName })).toHaveCount(0);
+
+      const drillCard = drillCards.first();
+      await expect(drillCard).toBeVisible();
+      await drillCard.click();
+
+      const dialog = page.getByRole('dialog');
+      await expect(dialog).toBeVisible({ timeout: 15_000 });
+      await expect(dialog.getByText(new RegExp(drillNamePattern))).toBeVisible();
+      await expect(dialog.locator('video')).toBeVisible({ timeout: 15_000 });
+
+      await dialog.getByRole('button', { name: 'Close' }).click();
+      await expect(dialog).toBeHidden();
+      await expectEvaluationReportHeader(page);
     });
 
     test('tab round-trip keeps report identity and Skills content', async ({ page }) => {

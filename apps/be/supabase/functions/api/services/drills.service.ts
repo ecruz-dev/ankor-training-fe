@@ -17,7 +17,7 @@ import {
   type RpcCreateDrillPayload,
   type UpdateDrillInput,
 } from '../dtos/drills.dto.ts';
-import { DRILLS_MEDIA_BUCKET } from '../config/env.ts';
+import { DRILLS_MEDIA_BUCKET, SUPABASE_URL } from '../config/env.ts';
 
 const EXTENSION_BY_CONTENT_TYPE: Record<string, string> = {
   'video/mp4': '.mp4',
@@ -80,6 +80,14 @@ function parseStorageObjectUrl(value: string): { bucket: string; path: string } 
   const path = parts.slice(offset + 1).join('/');
   return { bucket, path };
 }
+
+const isLocalStorageHost = (mediaUrl: string): boolean => {
+  try {
+    return new URL(mediaUrl).hostname === new URL(SUPABASE_URL).hostname;
+  } catch {
+    return false;
+  }
+};
 
 function getErrorMessage(err: unknown): string {
   if (err instanceof Error) return err.message;
@@ -236,7 +244,7 @@ export async function getDrillMediaPlaybackUrl(
   const media = mapDrillMediaRow(row);
   const storageRef = parseStorageObjectUrl(media.url);
 
-  if (!storageRef) {
+  if (!storageRef || !isLocalStorageHost(media.url)) {
     return {
       data: {
         media,

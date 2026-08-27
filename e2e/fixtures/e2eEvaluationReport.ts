@@ -8,4 +8,14 @@ export const e2eEvaluationReport = {
   skillName: 'Shot Speed',
   categoryName: 'Shooting',
   ratingLabel: '2.0',
+  drillName: 'Wall Ball Stickwork',
+  excludedDrillName: 'Box Out Shuffle GB',
+  durationLabel: '10 min',
+  drillNames: [
+    'Wall Ball Stickwork',
+    'Approach-Check-Recover',
+    'Dodge-Shoot Entire WO From Behind',
+    '2 Man + Wall Passing',
+    'Backpedal Shuffle Footwork',
+  ],
 } as const;

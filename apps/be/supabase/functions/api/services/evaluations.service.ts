@@ -1,4 +1,5 @@
 import { sbAdmin } from './supabase.ts';
+import { loadEvaluationWorkoutDrills, type EvaluationWorkoutDrillLevel } from './evaluations.workout-drills.helpers.ts';
 import { EvaluationInput, EvaluationWithItems } from '../schemas/evaluations.ts';
 import { EvaluationDetailDto, type EvaluationMatrixUpdateDto, toEvaluationDetailDto } from '../dtos/evaluations.dto.ts';
 import { INVITE_REDIRECT_URL } from '../config/env.ts';
@@ -166,19 +167,7 @@ export type LatestEvaluationWorkoutDrillsFilters = {
   athlete_id: string;
 };
 
-export type EvaluationWorkoutDrillVideo = {
-  id: string;
-  title: string;
-  duration: string;
-  thumbnailUrl: string | null;
-};
-
-export type EvaluationWorkoutDrillLevel = {
-  level: number;
-  title: string;
-  targetReps: number | null;
-  drills: EvaluationWorkoutDrillVideo[];
-};
+export type { EvaluationWorkoutDrillLevel, EvaluationWorkoutDrillVideo } from './evaluations.workout-drills.helpers.ts';
 
 export async function rpcBulkCreateEvaluations(args: {
   evaluations: EvaluationInput[];
@@ -1097,102 +1086,7 @@ export async function listEvaluationWorkoutDrills(
     return { data: [], count: 0, error: new Error('Supabase client not initialized') };
   }
 
-  const { org_id, athlete_id, evaluation_id } = filters;
-
-  const { data: progressRow, error: progressError } = await client
-    .from('evaluation_workout_progress')
-    .select('level, progress')
-    .eq('org_id', org_id)
-    .eq('athlete_id', athlete_id)
-    .eq('evaluation_id', evaluation_id)
-    .maybeSingle();
-
-  if (progressError) {
-    return { data: [], count: 0, error: progressError };
-  }
-
-  const level = typeof progressRow?.level === 'number' && Number.isFinite(progressRow.level) ? progressRow.level : null;
-
-  if (level === null) {
-    return { data: [], count: 0, error: null };
-  }
-
-  const { data: drillRows, error: drillsError } = await client
-    .from('evaluation_workout_drills')
-    .select('drill_id, level')
-    .eq('org_id', org_id)
-    .eq('athlete_id', athlete_id)
-    .eq('evaluation_id', evaluation_id)
-    .eq('level', level);
-
-  if (drillsError) {
-    return { data: [], count: 0, error: drillsError };
-  }
-
-  const rows = Array.isArray(drillRows) ? drillRows : [];
-  if (rows.length === 0) {
-    return { data: [], count: 0, error: null };
-  }
-
-  const drillIds = Array.from(
-    new Set(
-      rows
-        .map((row: any) => row?.drill_id)
-        .filter((id: unknown): id is string => typeof id === 'string' && id.length > 0),
-    ),
-  );
-
-  const mediaByDrill = new Map<string, { title: string; thumbnailUrl: string | null }>();
-  if (drillIds.length > 0) {
-    const { data: mediaRows, error: mediaError } = await client
-      .from('drill_media')
-      .select('drill_id, title, thumbnail_url, sort_order, media_type')
-      .in('drill_id', drillIds)
-      .order('sort_order', { ascending: true });
-
-    if (mediaError) {
-      return { data: [], count: 0, error: mediaError };
-    }
-
-    for (const row of mediaRows ?? []) {
-      const drillId = row?.drill_id;
-      if (!drillId || mediaByDrill.has(drillId)) continue;
-      mediaByDrill.set(drillId, {
-        title: typeof row?.title === 'string' ? row.title : '',
-        thumbnailUrl: row?.thumbnail_url ?? null,
-      });
-    }
-  }
-
-  const targetReps =
-    typeof progressRow?.progress === 'number' && Number.isFinite(progressRow.progress) ? progressRow.progress : null;
-
-  const drills: EvaluationWorkoutDrillVideo[] = rows
-    .map((row: any) => {
-      const drillId = row?.drill_id;
-      if (typeof drillId !== 'string' || !drillId) return null;
-      const media = mediaByDrill.get(drillId);
-      return {
-        id: drillId,
-        title: media?.title ?? '',
-        duration: '30',
-        thumbnailUrl: media?.thumbnailUrl ?? null,
-      };
-    })
-    .filter((item: EvaluationWorkoutDrillVideo | null): item is EvaluationWorkoutDrillVideo => Boolean(item));
-
-  return {
-    data: [
-      {
-        level,
-        title: `Level ${level}`,
-        targetReps,
-        drills,
-      },
-    ],
-    count: 1,
-    error: null,
-  };
+  return loadEvaluationWorkoutDrills(client, filters);
 }
 
 export async function listLatestEvaluationWorkoutDrills(
@@ -1207,7 +1101,7 @@ export async function listLatestEvaluationWorkoutDrills(
 
   const { data: progressRow, error: progressError } = await client
     .from('evaluation_workout_progress')
-    .select('evaluation_id, level, progress, created_at, updated_at')
+    .select('evaluation_id, created_at, updated_at')
     .eq('org_id', org_id)
     .eq('athlete_id', athlete_id)
     .order('updated_at', { ascending: false })
@@ -1224,88 +1118,11 @@ export async function listLatestEvaluationWorkoutDrills(
       ? progressRow.evaluation_id.trim()
       : null;
 
-  const level = typeof progressRow?.level === 'number' && Number.isFinite(progressRow.level) ? progressRow.level : null;
-
-  if (!evaluation_id || level === null) {
+  if (!evaluation_id) {
     return { data: [], count: 0, error: null };
   }
 
-  const { data: drillRows, error: drillsError } = await client
-    .from('evaluation_workout_drills')
-    .select('drill_id, level')
-    .eq('org_id', org_id)
-    .eq('athlete_id', athlete_id)
-    .eq('evaluation_id', evaluation_id)
-    .eq('level', level);
-
-  if (drillsError) {
-    return { data: [], count: 0, error: drillsError };
-  }
-
-  const rows = Array.isArray(drillRows) ? drillRows : [];
-  if (rows.length === 0) {
-    return { data: [], count: 0, error: null };
-  }
-
-  const drillIds = Array.from(
-    new Set(
-      rows
-        .map((row: any) => row?.drill_id)
-        .filter((id: unknown): id is string => typeof id === 'string' && id.length > 0),
-    ),
-  );
-
-  const mediaByDrill = new Map<string, { title: string; thumbnailUrl: string | null }>();
-  if (drillIds.length > 0) {
-    const { data: mediaRows, error: mediaError } = await client
-      .from('drill_media')
-      .select('drill_id, title, thumbnail_url, sort_order, media_type')
-      .in('drill_id', drillIds)
-      .order('sort_order', { ascending: true });
-
-    if (mediaError) {
-      return { data: [], count: 0, error: mediaError };
-    }
-
-    for (const row of mediaRows ?? []) {
-      const drillId = row?.drill_id;
-      if (!drillId || mediaByDrill.has(drillId)) continue;
-      mediaByDrill.set(drillId, {
-        title: typeof row?.title === 'string' ? row.title : '',
-        thumbnailUrl: row?.thumbnail_url ?? null,
-      });
-    }
-  }
-
-  const targetReps =
-    typeof progressRow?.progress === 'number' && Number.isFinite(progressRow.progress) ? progressRow.progress : null;
-
-  const drills: EvaluationWorkoutDrillVideo[] = rows
-    .map((row: any) => {
-      const drillId = row?.drill_id;
-      if (typeof drillId !== 'string' || !drillId) return null;
-      const media = mediaByDrill.get(drillId);
-      return {
-        id: drillId,
-        title: media?.title ?? '',
-        duration: '30',
-        thumbnailUrl: media?.thumbnailUrl ?? null,
-      };
-    })
-    .filter((item: EvaluationWorkoutDrillVideo | null): item is EvaluationWorkoutDrillVideo => Boolean(item));
-
-  return {
-    data: [
-      {
-        level,
-        title: `Level ${level}`,
-        targetReps,
-        drills,
-      },
-    ],
-    count: 1,
-    error: null,
-  };
+  return loadEvaluationWorkoutDrills(client, { org_id, athlete_id, evaluation_id });
 }
 
 export async function getEvaluationById(evaluationId: string, org_id: string): Promise<EvaluationDetailDto | null> {
